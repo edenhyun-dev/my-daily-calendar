@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="ivory">
+<html lang="ko" data-theme="cream">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,75 +7,83 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
+    content="default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com;"
   />
   <title>일력</title>
 
   <style>
     /* =========================================================
-       1. 테마 디자인 토큰 (4가지 종이 질감 테마)
+       1. 테마 디자인 토큰 (4가지 종이 질감)
        ========================================================= */
     :root,
-    [data-theme="ivory"] {
-      --desk-bg: #E7E3DC;
-      --paper-bg: #FAF7F2;
-      --ink-primary: #1D1C1A;
-      --ink-secondary: #5D5850;
-      --ink-muted: #938C82;
-      --rule-line: rgba(29, 28, 26, 0.09);
-      --margin-line: rgba(166, 58, 46, 0.24);
-      --accent: #A63A2E;
-      --border-subtle: rgba(29, 28, 26, 0.12);
-      --card-shadow: 0 24px 54px -20px rgba(24, 21, 17, 0.2), 0 6px 18px -6px rgba(24, 21, 17, 0.08);
-      --ui-hover: rgba(29, 28, 26, 0.07);
-      --modal-bg: #FAF7F2;
-      --modal-border: rgba(29, 28, 26, 0.14);
+    [data-theme="cream"] {
+      --desk-bg: #E5E1D8;
+      --paper-bg: #F7F5F0;
+      --ink-primary: #1C1B18;
+      --ink-secondary: #5E5950;
+      --ink-muted: #969084;
+      --rule-line: rgba(28, 27, 24, 0.09);
+      --margin-line: rgba(164, 58, 46, 0.24);
+      --accent: #A43A2E;
+      --border-subtle: rgba(28, 27, 24, 0.13);
+      --card-shadow: 0 24px 52px -20px rgba(24, 21, 17, 0.2), 0 6px 18px -6px rgba(24, 21, 17, 0.08);
+      --surface-hover: rgba(28, 27, 24, 0.06);
+      --modal-bg: #F7F5F0;
+      --modal-border: rgba(28, 27, 24, 0.16);
+      --input-bg: rgba(255, 255, 255, 0.72);
     }
 
     [data-theme="linen"] {
-      --desk-bg: #DDD6CA;
-      --paper-bg: #F3EDE2;
-      --ink-primary: #211E1A;
-      --ink-secondary: #625A4E;
-      --ink-muted: #968D80;
-      --rule-line: rgba(33, 30, 26, 0.095);
-      --margin-line: rgba(166, 58, 46, 0.26);
-      --accent: #A63A2E;
-      --border-subtle: rgba(33, 30, 26, 0.13);
-      --modal-bg: #F3EDE2;
+      --desk-bg: #DCD6C9;
+      --paper-bg: #EFECE4;
+      --ink-primary: #22201C;
+      --ink-secondary: #635B4F;
+      --ink-muted: #988F82;
+      --rule-line: rgba(34, 32, 28, 0.095);
+      --margin-line: rgba(164, 58, 46, 0.25);
+      --accent: #A43A2E;
+      --border-subtle: rgba(34, 32, 28, 0.14);
+      --surface-hover: rgba(34, 32, 28, 0.06);
+      --modal-bg: #EFECE4;
+      --modal-border: rgba(34, 32, 28, 0.16);
+      --input-bg: rgba(255, 255, 255, 0.65);
     }
 
     [data-theme="charcoal"] {
-      --desk-bg: #151514;
-      --paper-bg: #20201E;
-      --ink-primary: #EAE5DC;
-      --ink-secondary: #B4AEA3;
-      --ink-muted: #7C776E;
-      --rule-line: rgba(234, 229, 220, 0.08);
-      --margin-line: rgba(206, 94, 80, 0.34);
-      --accent: #D26557;
-      --border-subtle: rgba(234, 229, 220, 0.12);
-      --card-shadow: 0 26px 60px -16px rgba(0, 0, 0, 0.65), 0 6px 18px -4px rgba(0, 0, 0, 0.4);
-      --ui-hover: rgba(234, 229, 220, 0.1);
-      --modal-bg: #242421;
-      --modal-border: rgba(234, 229, 220, 0.16);
+      --desk-bg: #111214;
+      --paper-bg: #1A1B1D;
+      --ink-primary: #E8E5DF;
+      --ink-secondary: #B2ADA4;
+      --ink-muted: #7B766D;
+      --rule-line: rgba(232, 229, 223, 0.08);
+      --margin-line: rgba(209, 98, 84, 0.34);
+      --accent: #D16254;
+      --border-subtle: rgba(232, 229, 223, 0.13);
+      --card-shadow: 0 28px 64px -18px rgba(0, 0, 0, 0.68), 0 8px 20px -6px rgba(0, 0, 0, 0.42);
+      --surface-hover: rgba(232, 229, 223, 0.09);
+      --modal-bg: #222326;
+      --modal-border: rgba(232, 229, 223, 0.15);
+      --input-bg: rgba(0, 0, 0, 0.28);
     }
 
     [data-theme="sage"] {
-      --desk-bg: #DCE2DC;
-      --paper-bg: #F1F4F0;
-      --ink-primary: #1B211D;
+      --desk-bg: #DAE0DA;
+      --paper-bg: #EEF1EC;
+      --ink-primary: #1C201D;
       --ink-secondary: #535E56;
       --ink-muted: #849087;
-      --rule-line: rgba(27, 33, 29, 0.085);
-      --margin-line: rgba(166, 58, 46, 0.22);
-      --accent: #A63A2E;
-      --border-subtle: rgba(27, 33, 29, 0.12);
-      --modal-bg: #F1F4F0;
+      --rule-line: rgba(28, 32, 29, 0.085);
+      --margin-line: rgba(164, 58, 46, 0.22);
+      --accent: #A43A2E;
+      --border-subtle: rgba(28, 32, 29, 0.13);
+      --surface-hover: rgba(28, 32, 29, 0.06);
+      --modal-bg: #EEF1EC;
+      --modal-border: rgba(28, 32, 29, 0.16);
+      --input-bg: rgba(255, 255, 255, 0.68);
     }
 
     /* =========================================================
-       2. 기본 리셋 및 타이포그래피 (외부 폰트 요청 0건)
+       2. 기본 리셋 및 타이포그래피
        ========================================================= */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -84,90 +92,65 @@
     }
 
     html, body {
-      min-height: 100%;
+      height: 100%;
     }
 
     body {
       background-color: var(--desk-bg);
       color: var(--ink-primary);
-      font-family: 'AppleMyungjo', 'NanumMyeongjo', 'Batang', 'Didot', 'Bodoni MT', 'Georgia', serif;
+      font-family: 'AppleMyungjo', 'NanumMyeongjo', 'Batang', serif;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 100vh;
       padding: 20px 16px 28px;
       transition: background-color 0.35s ease, color 0.35s ease;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
 
-    button {
+    button, input, textarea {
       font: inherit;
       color: inherit;
+    }
+
+    button {
       background: none;
       border: none;
       cursor: pointer;
     }
 
+    .hidden {
+      display: none !important;
+    }
+
     /* =========================================================
-       3. 상단 관리자 전용 초미니멀 툴바 (잠금 해제 시에만 표시)
+       3. 관리자 상단 미니멀 툴바 (관리자 모드에서만 표시)
        ========================================================= */
     .admin-bar {
       width: 100%;
       max-width: 600px;
-      height: 36px;
-      margin-bottom: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(4px);
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-
-    .admin-bar.visible {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
-    }
-
-    .admin-bar-left,
-    .admin-bar-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    /* 자동 저장 상태 미세 점 표시 */
-    .save-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: var(--accent);
-      opacity: 0;
-      transition: opacity 0.35s ease, transform 0.25s ease;
-      transform: scale(0.7);
-    }
-
-    .save-dot.saved {
-      opacity: 0.85;
-      transform: scale(1);
+      margin-bottom: 12px;
+      padding: 0 4px;
+      min-height: 36px;
     }
 
     .theme-dots {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
     .theme-dot {
       width: 15px;
       height: 15px;
       border-radius: 50%;
-      border: 1px solid rgba(125, 120, 110, 0.5);
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      border: 1px solid rgba(120, 114, 105, 0.48);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
     .theme-dot:hover {
@@ -178,15 +161,62 @@
       box-shadow: 0 0 0 2px var(--desk-bg), 0 0 0 3.5px var(--ink-primary);
     }
 
+    .admin-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-right: 6px;
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--ink-muted);
+      transition: background-color 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .status-dot.dirty {
+      background-color: #C88A2E;
+    }
+
+    .status-dot.saving {
+      background-color: var(--accent);
+      animation: pulse 1s infinite ease-in-out;
+    }
+
+    .status-dot.saved {
+      background-color: #4D8B55;
+    }
+
+    .status-dot.error {
+      background-color: var(--accent);
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
     /* =========================================================
-       4. 에디토리얼 노트북 일력 카드
+       4. 에디토리얼 일력 카드
        ========================================================= */
-    .sheet-wrap {
+    .stage {
       width: 100%;
       max-width: 600px;
     }
 
-    .archive-sheet {
+    .sheet {
       position: relative;
       width: 100%;
       background-color: var(--paper-bg);
@@ -194,31 +224,35 @@
       border-radius: 8px;
       box-shadow: var(--card-shadow);
       overflow: hidden;
-      transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+      transition:
+        background-color 0.35s ease,
+        border-color 0.35s ease,
+        transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.2s ease;
     }
 
-    .archive-sheet.slide-prev {
+    .sheet.anim-prev {
       opacity: 0;
       transform: translateX(14px);
     }
 
-    .archive-sheet.slide-next {
+    .sheet.anim-next {
       opacity: 0;
       transform: translateX(-14px);
     }
 
-    .archive-sheet.fade-out {
+    .sheet.anim-fade {
       opacity: 0;
     }
 
-    /* 순수 인라인 SVG 종이 질감 */
-    .paper-texture {
+    /* 미세한 종이 질감 SVG 오버레이 */
+    .paper-grain {
       position: absolute;
       inset: 0;
       pointer-events: none;
       opacity: 0.045;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
       z-index: 1;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     .sheet-inner {
@@ -229,27 +263,31 @@
 
     @media (min-width: 640px) {
       .sheet-inner {
-        padding: 46px 44px 48px;
+        padding: 48px 46px 52px;
       }
     }
 
-    /* 비대칭 날짜 헤더 */
+    /* 비대칭 에디토리얼 날짜 헤더 */
     .date-header {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      padding-bottom: 24px;
+      padding-bottom: 22px;
       border-bottom: 1px solid var(--border-subtle);
       user-select: none;
     }
 
     .date-day {
-      font-family: 'Didot', 'Bodoni MT', 'Georgia', 'AppleMyungjo', serif;
+      font-family: 'Didot', 'Bodoni MT', 'AppleMyungjo', 'NanumMyeongjo', 'Batang', Georgia, serif;
       font-weight: 400;
       font-size: 5.5rem;
       line-height: 0.78;
       letter-spacing: -0.03em;
       color: var(--ink-primary);
+    }
+
+    .date-day.sunday {
+      color: var(--accent);
     }
 
     @media (min-width: 640px) {
@@ -264,50 +302,54 @@
       align-items: flex-end;
       gap: 4px;
       padding-bottom: 2px;
-      font-family: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
     }
 
     .date-ym {
-      font-size: 0.95rem;
-      letter-spacing: 0.14em;
+      font-family: 'Didot', 'Bodoni MT', Georgia, serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.12em;
       color: var(--ink-secondary);
     }
 
     .date-weekday {
-      font-size: 0.82rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
+      font-family: 'AppleMyungjo', 'NanumMyeongjo', 'Batang', serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.16em;
       color: var(--ink-muted);
     }
 
-    /* =========================================================
-       5. 코넬 스타일 노트 본문 (읽기 & 인라인 쓰기 100% 동일 정렬)
-       ========================================================= */
+    .date-weekday.sunday {
+      color: var(--accent);
+    }
+
+    /* 코넬 스타일 좌측 정렬 괘선 노트 영역 */
     .notebook-section {
       padding-top: 28px;
     }
 
     .cornell-wrap {
       border-left: 1px solid var(--margin-line);
-      padding-left: 18px;
+      padding-left: 20px;
     }
 
     @media (min-width: 640px) {
       .cornell-wrap {
-        padding-left: 26px;
+        padding-left: 28px;
       }
     }
 
-    /* 모바일 기준: 1.15rem(~18.4px) / 줄간격 36px */
+    /* 모바일 기준: 1.15rem / 36px 괘선 */
     .ruled-surface {
-      display: block;
       width: 100%;
-      font-family: 'AppleMyungjo', 'NanumMyeongjo', 'Batang', 'Georgia', serif;
+      font-family: 'AppleMyungjo', 'NanumMyeongjo', 'Batang', serif;
       font-size: 1.15rem;
       line-height: 36px;
-      letter-spacing: -0.01em;
+      min-height: 324px; /* 9줄 */
       color: var(--ink-primary);
-      background-color: transparent;
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      white-space: pre-wrap;
       background-image: repeating-linear-gradient(
         to bottom,
         transparent 0px,
@@ -316,17 +358,15 @@
         var(--rule-line) 36px
       );
       background-position: 0 0;
-      background-size: 100% 36px;
-      min-height: 324px; /* 36px * 9줄 */
-      word-break: keep-all;
-      overflow-wrap: break-word;
+      background-attachment: local;
     }
 
-    /* 데스크톱 기준: 1.3rem(~21px) / 줄간격 42px */
+    /* 데스크톱 기준: 1.3rem / 42px 괘선 */
     @media (min-width: 640px) {
       .ruled-surface {
         font-size: 1.3rem;
         line-height: 42px;
+        min-height: 378px; /* 9줄 */
         background-image: repeating-linear-gradient(
           to bottom,
           transparent 0px,
@@ -334,16 +374,12 @@
           var(--rule-line) 41px,
           var(--rule-line) 42px
         );
-        background-size: 100% 42px;
-        min-height: 378px; /* 42px * 9줄 */
       }
     }
 
-    .notebook-view {
-      white-space: pre-wrap;
-    }
-
-    .notebook-editor {
+    textarea.ruled-surface {
+      display: block;
+      background-color: transparent;
       border: none;
       outline: none;
       resize: none;
@@ -351,26 +387,22 @@
       padding: 0;
       margin: 0;
       caret-color: var(--accent);
-      background-attachment: local;
-    }
-
-    .hidden {
-      display: none !important;
     }
 
     /* =========================================================
-       6. 하단 아이콘 전용 내비게이션 바
+       5. 하단 아이콘 전용 내비게이션 바 (카드 외부)
        ========================================================= */
     .bottom-nav {
       width: 100%;
       max-width: 600px;
-      margin-top: 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      margin-top: 16px;
+      padding: 0 4px;
     }
 
-    .bottom-nav-center {
+    .nav-center {
       display: flex;
       align-items: center;
       gap: 10px;
@@ -388,47 +420,52 @@
     }
 
     .icon-btn:hover {
+      background-color: var(--surface-hover);
       color: var(--ink-primary);
-      background-color: var(--ui-hover);
     }
 
     .icon-btn:active {
       transform: scale(0.93);
     }
 
-    .icon-btn svg {
-      width: 20px;
-      height: 20px;
-    }
-
-    .icon-btn.accent-active {
+    .icon-btn.accent {
       color: var(--accent);
     }
 
+    .icon-btn svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
     /* =========================================================
-       7. 모달 공통 (아카이브 / 비밀번호 / 삭제 확인)
+       6. 모달 공통 (아카이브 & 관리자 토큰 인증)
        ========================================================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 50;
+      z-index: 40;
+      background-color: rgba(15, 14, 12, 0.45);
+      backdrop-filter: blur(3px);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      background-color: rgba(18, 17, 15, 0.45);
-      backdrop-filter: blur(4px);
     }
 
     .modal-card {
       width: 100%;
-      max-width: 380px;
+      max-width: 390px;
       background-color: var(--modal-bg);
       color: var(--ink-primary);
       border: 1px solid var(--modal-border);
-      border-radius: 16px;
-      padding: 22px;
+      border-radius: 14px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      padding: 22px;
     }
 
     .modal-head {
@@ -438,48 +475,55 @@
       margin-bottom: 16px;
     }
 
-    .modal-head-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
     }
 
-    .month-label {
-      font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
-      font-size: 0.95rem;
-      letter-spacing: 0.08em;
-      padding: 0 6px;
-    }
-
-    .small-icon-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 9999px;
+    /* 아카이브 뷰 토글 */
+    .view-toggle {
       display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      border: 1px solid var(--border-subtle);
+      border-radius: 9999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .view-toggle button {
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-size: 0.8rem;
       color: var(--ink-secondary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    .small-icon-btn:hover {
-      background-color: var(--ui-hover);
-      color: var(--ink-primary);
+    .view-toggle button.active {
+      background-color: var(--ink-primary);
+      color: var(--paper-bg);
     }
 
-    .small-icon-btn svg {
-      width: 17px;
-      height: 17px;
+    .cal-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
     }
 
-    /* 아카이브 달력 */
+    .cal-month-label {
+      font-family: 'Didot', 'Bodoni MT', Georgia, serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+    }
+
     .cal-weekdays {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       text-align: center;
       font-size: 0.78rem;
       color: var(--ink-muted);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .cal-weekdays span:first-child {
@@ -492,31 +536,31 @@
       gap: 4px;
     }
 
-    .cal-day {
+    .cal-cell {
       height: 40px;
       border-radius: 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--ink-primary);
-      transition: background-color 0.15s ease;
+      transition: background-color 0.16s ease;
     }
 
-    .cal-day:hover {
-      background-color: var(--ui-hover);
+    .cal-cell:hover {
+      background-color: var(--surface-hover);
     }
 
-    .cal-day.today {
-      font-weight: 700;
-      background-color: var(--ui-hover);
+    .cal-cell.today {
+      border: 1px solid var(--border-subtle);
+      font-weight: 600;
     }
 
-    .cal-day.selected {
+    .cal-cell.selected {
       background-color: var(--ink-primary);
       color: var(--paper-bg);
-      font-weight: 700;
+      font-weight: 600;
     }
 
     .cal-dot {
@@ -524,51 +568,48 @@
       height: 4px;
       border-radius: 50%;
       margin-top: 3px;
+      background-color: transparent;
+    }
+
+    .cal-cell.has-entry .cal-dot {
       background-color: var(--accent);
     }
 
-    .cal-day.selected .cal-dot {
+    .cal-cell.selected.has-entry .cal-dot {
       background-color: var(--paper-bg);
     }
 
-    .cal-dot-spacer {
-      width: 4px;
-      height: 4px;
-      margin-top: 3px;
-    }
-
     /* 아카이브 목록 뷰 */
-    .index-list {
+    .archive-list {
       max-height: 310px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 6px;
     }
 
-    .index-item {
+    .archive-item {
       width: 100%;
       text-align: left;
       padding: 10px 12px;
       border-radius: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      transition: background-color 0.15s ease;
+      border: 1px solid var(--border-subtle);
+      transition: background-color 0.16s ease;
     }
 
-    .index-item:hover {
-      background-color: var(--ui-hover);
+    .archive-item:hover {
+      background-color: var(--surface-hover);
     }
 
-    .index-item-date {
-      font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
-      font-size: 0.78rem;
-      color: var(--ink-muted);
+    .archive-item-date {
+      font-family: 'Didot', 'Bodoni MT', Georgia, serif;
+      font-size: 0.85rem;
       letter-spacing: 0.06em;
+      color: var(--ink-secondary);
+      margin-bottom: 3px;
     }
 
-    .index-item-preview {
+    .archive-item-preview {
       font-size: 0.95rem;
       color: var(--ink-primary);
       white-space: nowrap;
@@ -576,103 +617,139 @@
       text-overflow: ellipsis;
     }
 
-    /* 비밀번호 입력 모달 */
-    .pw-card {
-      max-width: 300px;
-      padding: 20px;
+    .archive-empty {
+      text-align: center;
+      padding: 36px 12px;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
     }
 
-    .pw-form {
+    /* 관리자 로그인 모달 폼 */
+    .form-stack {
       display: flex;
       flex-direction: column;
       gap: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
-    .pw-input {
+    .field-input {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 13px;
       border-radius: 10px;
       border: 1px solid var(--border-subtle);
-      background-color: var(--paper-bg);
+      background-color: var(--input-bg);
       color: var(--ink-primary);
-      font-size: 1.05rem;
-      letter-spacing: 0.2em;
-      text-align: center;
+      font-size: 0.9rem;
       outline: none;
+      transition: border-color 0.2s ease;
     }
 
-    .pw-input:focus {
+    .field-input:focus {
       border-color: var(--ink-primary);
     }
 
-    .pw-input.shake {
-      border-color: var(--accent);
-      animation: shake 0.28s ease;
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-5px); }
-      75% { transform: translateX(5px); }
-    }
-
-    .modal-actions {
+    .checkbox-row {
       display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-row input {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--ink-primary);
+    }
+
+    .repo-toggle {
+      align-self: flex-start;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .repo-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
 
-    .btn-primary,
-    .btn-secondary,
-    .btn-danger {
-      flex: 1;
-      height: 40px;
+    .primary-btn {
+      width: 100%;
+      padding: 11px 16px;
       border-radius: 10px;
-      font-size: 0.9rem;
-      transition: opacity 0.15s ease;
-    }
-
-    .btn-primary {
       background-color: var(--ink-primary);
       color: var(--paper-bg);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: opacity 0.2s ease;
     }
 
-    .btn-secondary {
-      background-color: var(--ui-hover);
-      color: var(--ink-primary);
-    }
-
-    .btn-danger {
-      background-color: var(--accent);
-      color: #FAF7F2;
-    }
-
-    .btn-primary:hover,
-    .btn-secondary:hover,
-    .btn-danger:hover {
+    .primary-btn:hover {
       opacity: 0.88;
+    }
+
+    .primary-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .subtle-btn {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      color: var(--ink-secondary);
+      font-size: 0.82rem;
+      transition: background-color 0.2s ease;
+    }
+
+    .subtle-btn:hover {
+      background-color: var(--surface-hover);
+    }
+
+    .form-error {
+      font-size: 0.8rem;
+      color: var(--accent);
+      line-height: 1.4;
     }
   </style>
 </head>
 <body>
 
   <!-- =========================================================
-       상단 관리자 전용 미니멀 툴바 (잠금 해제 시에만 노출)
+       관리자 전용 상단 미니멀 툴바 (평소에는 완전히 숨김)
        ========================================================= -->
-  <header id="admin-bar" class="admin-bar" aria-label="관리자 도구">
-    <div class="admin-bar-left">
-      <div id="theme-dots" class="theme-dots" role="group" aria-label="종이 테마">
-        <button type="button" class="theme-dot" data-theme="ivory" aria-label="미색 면지" style="background:#FAF7F2;"></button>
-        <button type="button" class="theme-dot" data-theme="linen" aria-label="웜 린넨" style="background:#F3EDE2;"></button>
-        <button type="button" class="theme-dot" data-theme="charcoal" aria-label="새벽 먹지" style="background:#20201E;"></button>
-        <button type="button" class="theme-dot" data-theme="sage" aria-label="옅은 세이지" style="background:#F1F4F0;"></button>
-      </div>
-      <span id="save-dot" class="save-dot" aria-hidden="true"></span>
+  <header id="admin-bar" class="admin-bar hidden" aria-label="관리자 도구">
+    <div id="theme-dots" class="theme-dots" role="group" aria-label="종이 테마">
+      <button type="button" class="theme-dot" data-theme="cream" title="미색 면지" style="background:#F7F5F0;"></button>
+      <button type="button" class="theme-dot" data-theme="linen" title="웜 린넨" style="background:#EFECE4;"></button>
+      <button type="button" class="theme-dot" data-theme="charcoal" title="새벽 먹지" style="background:#1A1B1D;"></button>
+      <button type="button" class="theme-dot" data-theme="sage" title="옅은 세이지" style="background:#EEF1EC;"></button>
     </div>
 
-    <div class="admin-bar-right">
-      <!-- 현재 날짜 글 비우기 -->
-      <button id="btn-clear" type="button" class="small-icon-btn" aria-label="현재 기록 삭제">
-        <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+    <div class="admin-actions">
+      <div class="status-wrap" aria-live="polite">
+        <span id="status-dot" class="status-dot"></span>
+        <span id="status-text"></span>
+      </div>
+
+      <!-- GitHub에 즉시 반영(저장) -->
+      <button id="btn-publish" type="button" class="icon-btn" title="저장 및 반영 (Cmd/Ctrl+S)" aria-label="저장 및 반영">
+        <svg viewBox="0 0 24 24">
+          <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+          <polyline points="17 21 17 13 7 13 7 21"></polyline>
+          <polyline points="7 3 7 8 15 8"></polyline>
+        </svg>
+      </button>
+
+      <!-- 현재 날짜 글 삭제 -->
+      <button id="btn-delete" type="button" class="icon-btn" title="오늘 글 삭제" aria-label="오늘 글 삭제">
+        <svg viewBox="0 0 24 24">
           <polyline points="3 6 5 6 21 6"></polyline>
           <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
           <path d="M10 11v6"></path>
@@ -681,20 +758,11 @@
         </svg>
       </button>
 
-      <!-- posts.json 내보내기 -->
-      <button id="btn-export" type="button" class="small-icon-btn" aria-label="posts.json 내보내기">
-        <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-          <polyline points="7 10 12 15 17 10"></polyline>
-          <line x1="12" y1="15" x2="12" y2="3"></line>
-        </svg>
-      </button>
-
-      <!-- 잠금 (관리자 모드 종료) -->
-      <button id="btn-lock-top" type="button" class="small-icon-btn" aria-label="관리자 잠금">
-        <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+      <!-- 관리자 잠금(로그아웃) -->
+      <button id="btn-logout" type="button" class="icon-btn accent" title="관리자 잠금" aria-label="관리자 잠금">
+        <svg viewBox="0 0 24 24">
           <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
         </svg>
       </button>
     </div>
@@ -703,29 +771,31 @@
   <!-- =========================================================
        메인 초미니멀 에디토리얼 일력 카드
        ========================================================= -->
-  <main class="sheet-wrap">
-    <article id="calendar-sheet" class="archive-sheet">
-      <div class="paper-texture"></div>
+  <main class="stage">
+    <article id="calendar-sheet" class="sheet">
+      <div class="paper-grain" aria-hidden="true"></div>
 
       <div class="sheet-inner">
         <!-- 비대칭 날짜 헤더 -->
         <section class="date-header">
-          <h1 id="date-day" class="date-day">26</h1>
+          <h1 id="date-day" class="date-day">01</h1>
           <div class="date-meta">
-            <span id="date-ym" class="date-ym">2026. 12</span>
-            <span id="date-weekday" class="date-weekday">SAT</span>
+            <span id="date-ym" class="date-ym">2026. 01</span>
+            <span id="date-weekday" class="date-weekday">목</span>
           </div>
         </section>
 
-        <!-- 코넬 스타일 괘선 노트 본문 (방문자: 읽기 전용 / 관리자: 즉시 인라인 쓰기) -->
+        <!-- 코넬 스타일 괘선 노트 영역 -->
         <section class="notebook-section">
           <div class="cornell-wrap">
-            <div id="entry-view" class="ruled-surface notebook-view"></div>
+            <!-- 방문자용 읽기 영역 -->
+            <div id="entry-viewer" class="ruled-surface"></div>
+            <!-- 관리자용 인라인 편집 영역 -->
             <textarea
               id="entry-editor"
-              class="ruled-surface notebook-editor hidden"
+              class="ruled-surface hidden"
               spellcheck="false"
-              aria-label="오늘의 기록"
+              aria-label="오늘의 기록 입력"
             ></textarea>
           </div>
         </section>
@@ -734,19 +804,19 @@
   </main>
 
   <!-- =========================================================
-       하단 아이콘 전용 내비게이션 바
+       하단 아이콘 전용 내비게이션 바 (카드 외부)
        ========================================================= -->
   <nav class="bottom-nav" aria-label="일력 탐색">
-    <button id="btn-prev" type="button" class="icon-btn" aria-label="이전 날">
-      <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+    <button id="btn-prev" type="button" class="icon-btn" title="이전 날" aria-label="이전 날">
+      <svg viewBox="0 0 24 24">
         <polyline points="15 18 9 12 15 6"></polyline>
       </svg>
     </button>
 
-    <div class="bottom-nav-center">
+    <div class="nav-center">
       <!-- 아카이브 -->
-      <button id="btn-archive" type="button" class="icon-btn" aria-label="아카이브">
-        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+      <button id="btn-archive" type="button" class="icon-btn" title="아카이브" aria-label="아카이브">
+        <svg viewBox="0 0 24 24">
           <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
           <line x1="16" y1="2" x2="16" y2="6"></line>
           <line x1="8" y1="2" x2="8" y2="6"></line>
@@ -754,220 +824,128 @@
         </svg>
       </button>
 
-      <!-- 오늘 -->
-      <button id="btn-today" type="button" class="icon-btn" aria-label="오늘">
-        <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+      <!-- 오늘로 이동 -->
+      <button id="btn-today" type="button" class="icon-btn" title="오늘" aria-label="오늘">
+        <svg viewBox="0 0 24 24">
           <circle cx="12" cy="12" r="4"></circle>
         </svg>
       </button>
 
-      <!-- 관리자 자물쇠 -->
-      <button id="btn-admin" type="button" class="icon-btn" aria-label="관리자">
-        <svg id="icon-lock" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+      <!-- 관리자 잠금 해제 -->
+      <button id="btn-lock" type="button" class="icon-btn" title="관리자" aria-label="관리자">
+        <svg viewBox="0 0 24 24">
           <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
           <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-        </svg>
-        <svg id="icon-unlock" class="hidden" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-          <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
         </svg>
       </button>
     </div>
 
-    <button id="btn-next" type="button" class="icon-btn" aria-label="다음 날">
-      <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+    <button id="btn-next" type="button" class="icon-btn" title="다음 날" aria-label="다음 날">
+      <svg viewBox="0 0 24 24">
         <polyline points="9 18 15 12 9 6"></polyline>
       </svg>
     </button>
   </nav>
 
   <!-- =========================================================
-       모달 1: 아카이브 (월간 캘린더 <-> 목록 토글)
+       모달 1: 아카이브 (달력 / 목록 토글)
        ========================================================= -->
-  <div id="modal-archive" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div id="modal-archive" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="아카이브">
     <div class="modal-card">
       <div class="modal-head">
-        <div id="archive-month-controls" class="modal-head-group">
-          <button id="archive-prev-month" type="button" class="small-icon-btn" aria-label="이전 달">
-            <svg fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
-              <polyline points="15 18 9 12 15 6"></polyline>
-            </svg>
-          </button>
-          <span id="archive-month-label" class="month-label">2026. 12</span>
-          <button id="archive-next-month" type="button" class="small-icon-btn" aria-label="다음 달">
-            <svg fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </button>
+        <div class="view-toggle" role="tablist">
+          <button id="tab-cal" type="button" class="active" role="tab" aria-selected="true">달력</button>
+          <button id="tab-list" type="button" role="tab" aria-selected="false">목록</button>
         </div>
-
-        <div class="modal-head-group">
-          <!-- 달력 / 목록 전환 -->
-          <button id="btn-archive-toggle" type="button" class="small-icon-btn" aria-label="보기 전환">
-            <svg id="icon-view-list" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-              <line x1="8" y1="6" x2="21" y2="6"></line>
-              <line x1="8" y1="12" x2="21" y2="12"></line>
-              <line x1="8" y1="18" x2="21" y2="18"></line>
-              <line x1="3" y1="6" x2="3.01" y2="6"></line>
-              <line x1="3" y1="12" x2="3.01" y2="12"></line>
-              <line x1="3" y1="18" x2="3.01" y2="18"></line>
-            </svg>
-            <svg id="icon-view-cal" class="hidden" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-              <line x1="16" y1="2" x2="16" y2="6"></line>
-              <line x1="8" y1="2" x2="8" y2="6"></line>
-              <line x1="3" y1="10" x2="21" y2="10"></line>
-            </svg>
-          </button>
-
-          <button id="close-archive" type="button" class="small-icon-btn" aria-label="닫기">
-            <svg fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </button>
-        </div>
+        <button id="close-archive" type="button" class="icon-btn" aria-label="닫기">
+          <svg viewBox="0 0 24 24">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
       </div>
 
-      <!-- 월간 달력 뷰 -->
+      <!-- 달력 뷰 -->
       <div id="archive-cal-view">
+        <div class="cal-nav">
+          <button id="cal-prev" type="button" class="icon-btn" aria-label="이전 달">
+            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <span id="cal-month-label" class="cal-month-label">2026. 01</span>
+          <button id="cal-next" type="button" class="icon-btn" aria-label="다음 달">
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
         <div class="cal-weekdays">
           <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
         </div>
-        <div id="archive-grid" class="cal-grid"></div>
+        <div id="cal-grid" class="cal-grid"></div>
       </div>
 
-      <!-- 시간순 목록 뷰 -->
-      <div id="archive-list-view" class="index-list hidden"></div>
+      <!-- 목록 뷰 -->
+      <div id="archive-list-view" class="archive-list hidden"></div>
     </div>
   </div>
 
   <!-- =========================================================
-       모달 2: 관리자 비밀번호 입력
+       모달 2: 관리자 토큰 인증 (코드 내 비밀값 0건)
        ========================================================= -->
-  <div id="modal-password" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal-card pw-card">
-      <form id="pw-form" class="pw-form" autocomplete="off">
+  <div id="modal-auth" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="관리자 인증">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="modal-title">관리자 인증</span>
+        <button id="close-auth" type="button" class="icon-btn" aria-label="닫기">
+          <svg viewBox="0 0 24 24">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="auth-form" class="form-stack" autocomplete="off">
         <input
-          id="pw-input"
+          id="input-token"
           type="password"
-          inputmode="numeric"
-          class="pw-input"
+          class="field-input"
+          placeholder="GitHub Fine-grained Token (github_pat_...)"
           autocomplete="off"
-          aria-label="비밀번호"
           required
         />
-        <div class="modal-actions">
-          <button id="pw-cancel" type="button" class="btn-secondary">취소</button>
-          <button type="submit" class="btn-primary">확인</button>
+
+        <label class="checkbox-row">
+          <input id="input-remember" type="checkbox" />
+          <span>이 기기에 토큰 기억하기</span>
+        </label>
+
+        <button id="toggle-repo-fields" type="button" class="repo-toggle">저장소 설정 보기</button>
+
+        <div id="repo-fields" class="repo-fields hidden">
+          <input id="input-owner" type="text" class="field-input" placeholder="GitHub 아이디" />
+          <input id="input-repo" type="text" class="field-input" placeholder="저장소 이름" />
         </div>
+
+        <p id="auth-error" class="form-error hidden"></p>
+
+        <button id="btn-auth-submit" type="submit" class="primary-btn">잠금 해제</button>
+
+        <!-- *.github.io가 아닌 로컬 환경에서만 표시 -->
+        <button id="btn-local-preview" type="button" class="subtle-btn hidden">로컬 미리보기</button>
       </form>
     </div>
   </div>
 
-  <!-- =========================================================
-       모달 3: 현재 날짜 기록 삭제 확인
-       ========================================================= -->
-  <div id="modal-confirm" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal-card pw-card">
-      <div class="modal-actions">
-        <button id="confirm-cancel" type="button" class="btn-secondary">취소</button>
-        <button id="confirm-ok" type="button" class="btn-danger">삭제</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       애플리케이션 로직 (외부 통신 0건, 완전 무추적)
-       ========================================================= -->
   <script>
-    (() => {
+    (function () {
       "use strict";
 
-      // -------------------------------------------------------
-      // 1. 상수 및 SHA-256 해시 검증 (평문 미포함)
-      // -------------------------------------------------------
-      const ADMIN_DIGEST = "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4";
-      const STORAGE_KEY = "editorial_daily_archive_draft_v1";
-      const WEEKDAYS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+      /* =========================================================
+         1. 상수 및 유틸리티 (방문자 추적·저장소 접근 0건)
+         ========================================================= */
+      const WEEKDAYS_KO = ["일", "월", "화", "수", "목", "금", "토"];
+      const VALID_THEMES = ["cream", "linen", "charcoal", "sage"];
+      const STORAGE_KEY_TOKEN = "daily_calendar_gh_pat";
+      const STORAGE_KEY_REPO = "daily_calendar_gh_repo";
 
-      // 순수 JS SHA-256 폴백 (file:// 및 비-HTTPS 미리보기 환경 지원)
-      function sha256Fallback(str) {
-        const bytes = new TextEncoder().encode(str);
-        const K = [
-          0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
-          0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
-          0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
-          0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
-          0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
-          0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
-          0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
-          0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
-        ];
-        const H = [
-          0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
-          0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19
-        ];
-
-        const bitLen = bytes.length * 8;
-        const paddedLen = Math.ceil((bytes.length + 9) / 64) * 64;
-        const padded = new Uint8Array(paddedLen);
-        padded.set(bytes);
-        padded[bytes.length] = 0x80;
-        const view = new DataView(padded.buffer);
-        view.setUint32(paddedLen - 4, bitLen >>> 0, false);
-        view.setUint32(paddedLen - 8, Math.floor(bitLen / 0x100000000), false);
-
-        const W = new Uint32Array(64);
-        const rotr = (x, n) => (x >>> n) | (x << (32 - n));
-
-        for (let offset = 0; offset < paddedLen; offset += 64) {
-          for (let i = 0; i < 16; i++) W[i] = view.getUint32(offset + i * 4, false);
-          for (let i = 16; i < 64; i++) {
-            const s0 = rotr(W[i - 15], 7) ^ rotr(W[i - 15], 18) ^ (W[i - 15] >>> 3);
-            const s1 = rotr(W[i - 2], 17) ^ rotr(W[i - 2], 19) ^ (W[i - 2] >>> 10);
-            W[i] = (W[i - 16] + s0 + W[i - 7] + s1) >>> 0;
-          }
-
-          let [a, b, c, d, e, f, g, h] = H;
-          for (let i = 0; i < 64; i++) {
-            const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
-            const ch = (e & f) ^ (~e & g);
-            const temp1 = (h + S1 + ch + K[i] + W[i]) >>> 0;
-            const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
-            const maj = (a & b) ^ (a & c) ^ (b & c);
-            const temp2 = (S0 + maj) >>> 0;
-
-            h = g; g = f; f = e; e = (d + temp1) >>> 0;
-            d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
-          }
-
-          H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0;
-          H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
-          H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0;
-          H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
-        }
-
-        return H.map((v) => v.toString(16).padStart(8, "0")).join("");
-      }
-
-      async function sha256Hex(text) {
-        try {
-          if (window.crypto && window.crypto.subtle) {
-            const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-            return Array.from(new Uint8Array(buf))
-              .map((b) => b.toString(16).padStart(2, "0"))
-              .join("");
-          }
-        } catch (_) {
-          // 폴백 사용
-        }
-        return sha256Fallback(text);
-      }
-
-      // -------------------------------------------------------
-      // 2. 날짜 유틸리티
-      // -------------------------------------------------------
       function formatDateKey(date) {
         const y = date.getFullYear();
         const m = String(date.getMonth() + 1).padStart(2, "0");
@@ -976,219 +954,180 @@
       }
 
       function parseDateKey(key) {
-        const [y, m, d] = key.split("-").map(Number);
-        return new Date(y, m - 1, d);
+        const parts = key.split("-").map(Number);
+        return new Date(parts[0], parts[1] - 1, parts[2]);
       }
 
       function addDays(date, delta) {
         return new Date(date.getFullYear(), date.getMonth(), date.getDate() + delta);
       }
 
-      // -------------------------------------------------------
-      // 3. 상태 관리 (잠금 상태는 메모리에만 보관)
-      // -------------------------------------------------------
+      /* UTF-8 문자열 <-> Base64 안전 변환 (GitHub Contents API용) */
+      function utf8ToBase64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let binary = "";
+        for (let i = 0; i < bytes.length; i++) {
+          binary += String.fromCharCode(bytes[i]);
+        }
+        return btoa(binary);
+      }
+
+      function base64ToUtf8(b64) {
+        const clean = b64.replace(/\s/g, "");
+        const binary = atob(clean);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        return new TextDecoder().decode(bytes);
+      }
+
+      /* GitHub Pages 호스트에서 owner / repo 자동 감지 */
+      function detectGitHubRepo() {
+        const host = window.location.hostname || "";
+        const pathname = window.location.pathname || "/";
+        if (host.endsWith(".github.io")) {
+          const owner = host.slice(0, -".github.io".length);
+          const segments = pathname.split("/").filter(Boolean);
+          const repo = segments.length > 0 ? segments[0] : `${owner}.github.io`;
+          return { isGitHubPages: true, owner, repo };
+        }
+        return { isGitHubPages: false, owner: "", repo: "" };
+      }
+
+      /* =========================================================
+         2. 애플리케이션 상태 (토큰은 기본적으로 메모리에만 보관)
+         ========================================================= */
+      const detected = detectGitHubRepo();
+
       const state = {
         currentDate: new Date(),
         archiveViewDate: new Date(),
-        archiveMode: "calendar", // 'calendar' | 'list'
-        theme: "ivory",
-        posts: {},
-        unlocked: false
+        archiveTab: "cal",
+        theme: "cream",
+        entries: {},          // { "YYYY-MM-DD": "본문 문자열" }
+        isAdmin: false,
+        isLocalPreview: false,
+        isDirty: false,
+        isSaving: false,
+        token: null,          // 메모리 전용 토큰
+        owner: detected.owner,
+        repo: detected.repo,
+        fileSha: null         // GitHub posts.json 업데이트용 SHA
       };
 
-      // -------------------------------------------------------
-      // 4. DOM 참조
-      // -------------------------------------------------------
+      /* =========================================================
+         3. DOM 참조
+         ========================================================= */
       const el = {
         adminBar: document.getElementById("admin-bar"),
         themeDots: document.getElementById("theme-dots"),
-        saveDot: document.getElementById("save-dot"),
-        btnClear: document.getElementById("btn-clear"),
-        btnExport: document.getElementById("btn-export"),
-        btnLockTop: document.getElementById("btn-lock-top"),
+        statusDot: document.getElementById("status-dot"),
+        statusText: document.getElementById("status-text"),
+        btnPublish: document.getElementById("btn-publish"),
+        btnDelete: document.getElementById("btn-delete"),
+        btnLogout: document.getElementById("btn-logout"),
 
         sheet: document.getElementById("calendar-sheet"),
         dateDay: document.getElementById("date-day"),
         dateYm: document.getElementById("date-ym"),
         dateWeekday: document.getElementById("date-weekday"),
-        entryView: document.getElementById("entry-view"),
+        entryViewer: document.getElementById("entry-viewer"),
         entryEditor: document.getElementById("entry-editor"),
 
         btnPrev: document.getElementById("btn-prev"),
         btnNext: document.getElementById("btn-next"),
         btnArchive: document.getElementById("btn-archive"),
         btnToday: document.getElementById("btn-today"),
-        btnAdmin: document.getElementById("btn-admin"),
-        iconLock: document.getElementById("icon-lock"),
-        iconUnlock: document.getElementById("icon-unlock"),
+        btnLock: document.getElementById("btn-lock"),
 
         modalArchive: document.getElementById("modal-archive"),
-        archiveMonthControls: document.getElementById("archive-month-controls"),
-        archivePrevMonth: document.getElementById("archive-prev-month"),
-        archiveNextMonth: document.getElementById("archive-next-month"),
-        archiveMonthLabel: document.getElementById("archive-month-label"),
-        btnArchiveToggle: document.getElementById("btn-archive-toggle"),
-        iconViewList: document.getElementById("icon-view-list"),
-        iconViewCal: document.getElementById("icon-view-cal"),
         closeArchive: document.getElementById("close-archive"),
+        tabCal: document.getElementById("tab-cal"),
+        tabList: document.getElementById("tab-list"),
         archiveCalView: document.getElementById("archive-cal-view"),
-        archiveGrid: document.getElementById("archive-grid"),
         archiveListView: document.getElementById("archive-list-view"),
+        calPrev: document.getElementById("cal-prev"),
+        calNext: document.getElementById("cal-next"),
+        calMonthLabel: document.getElementById("cal-month-label"),
+        calGrid: document.getElementById("cal-grid"),
 
-        modalPassword: document.getElementById("modal-password"),
-        pwForm: document.getElementById("pw-form"),
-        pwInput: document.getElementById("pw-input"),
-        pwCancel: document.getElementById("pw-cancel"),
-
-        modalConfirm: document.getElementById("modal-confirm"),
-        confirmCancel: document.getElementById("confirm-cancel"),
-        confirmOk: document.getElementById("confirm-ok")
+        modalAuth: document.getElementById("modal-auth"),
+        closeAuth: document.getElementById("close-auth"),
+        authForm: document.getElementById("auth-form"),
+        inputToken: document.getElementById("input-token"),
+        inputRemember: document.getElementById("input-remember"),
+        toggleRepoFields: document.getElementById("toggle-repo-fields"),
+        repoFields: document.getElementById("repo-fields"),
+        inputOwner: document.getElementById("input-owner"),
+        inputRepo: document.getElementById("input-repo"),
+        authError: document.getElementById("auth-error"),
+        btnAuthSubmit: document.getElementById("btn-auth-submit"),
+        btnLocalPreview: document.getElementById("btn-local-preview")
       };
 
-      // -------------------------------------------------------
-      // 5. 데이터 로드 및 관리자 전용 저장
-      // -------------------------------------------------------
-      function readLocalDraft() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return null;
-          const parsed = JSON.parse(raw);
-          return parsed && typeof parsed === "object" ? parsed : null;
-        } catch (_) {
-          return null;
-        }
-      }
-
-      // 일반 방문자는 절대 localStorage에 쓰지 않음 (관리자 잠금 해제 시에만 호출)
-      function saveAdminDraft() {
-        if (!state.unlocked) return;
-        try {
-          localStorage.setItem(
-            STORAGE_KEY,
-            JSON.stringify({ theme: state.theme, posts: state.posts })
-          );
-        } catch (_) {
-          // 저장 공간 제한 등 무시
-        }
-        pulseSaveDot();
-      }
-
-      let saveDotTimer = null;
-      function pulseSaveDot() {
-        el.saveDot.classList.add("saved");
-        clearTimeout(saveDotTimer);
-        saveDotTimer = setTimeout(() => {
-          el.saveDot.classList.remove("saved");
-        }, 1200);
-      }
-
-      async function loadInitialData() {
-        try {
-          const res = await fetch("./posts.json", { cache: "no-store" });
-          if (res.ok) {
-            const data = await res.json();
-            if (data && typeof data === "object") {
-              if (data.theme) state.theme = data.theme;
-              if (data.posts && typeof data.posts === "object") {
-                state.posts = { ...data.posts };
-              }
-            }
-          }
-        } catch (_) {
-          // posts.json이 아직 업로드되지 않은 경우 조용히 무시
-        }
-
-        // 로컬에 관리자가 작성해 둔 임시 저장본이 있으면 읽기 전용으로 병합
-        const draft = readLocalDraft();
-        if (draft) {
-          if (draft.theme) state.theme = draft.theme;
-          if (draft.posts && typeof draft.posts === "object") {
-            state.posts = { ...state.posts, ...draft.posts };
-          }
-        }
-
-        applyTheme(state.theme);
-        renderSheet(null);
-      }
-
-      // -------------------------------------------------------
-      // 6. 테마 및 UI 렌더링
-      // -------------------------------------------------------
+      /* =========================================================
+         4. UI 헬퍼 & 테마 적용
+         ========================================================= */
       function applyTheme(theme) {
-        const valid = ["ivory", "linen", "charcoal", "sage"];
-        state.theme = valid.includes(theme) ? theme : "ivory";
-        document.documentElement.setAttribute("data-theme", state.theme);
+        const valid = VALID_THEMES.includes(theme) ? theme : "cream";
+        state.theme = valid;
+        document.documentElement.setAttribute("data-theme", valid);
         el.themeDots.querySelectorAll(".theme-dot").forEach((dot) => {
-          dot.classList.toggle("active", dot.dataset.theme === state.theme);
+          dot.classList.toggle("active", dot.dataset.theme === valid);
         });
       }
 
+      function setStatus(type, text) {
+        el.statusDot.className = "status-dot" + (type ? ` ${type}` : "");
+        el.statusText.textContent = text || "";
+      }
+
       function autoResizeEditor() {
-        const ta = el.entryEditor;
-        ta.style.height = "auto";
-        const isDesktop = window.innerWidth >= 640;
-        const lineHeight = isDesktop ? 42 : 36;
-        const minHeight = lineHeight * 9;
-        const needed = Math.max(minHeight, ta.scrollHeight);
-        // 괘선 간격의 배수로 정확히 맞춰 하단 절단 방지
-        const snapped = Math.ceil(needed / lineHeight) * lineHeight;
-        ta.style.height = `${snapped}px`;
+        el.entryEditor.style.height = "auto";
+        const minH = window.innerWidth >= 640 ? 378 : 324;
+        const nextH = Math.max(minH, el.entryEditor.scrollHeight);
+        el.entryEditor.style.height = `${nextH}px`;
       }
 
-      function syncModeUI(focusEditor = false) {
-        if (state.unlocked) {
-          el.adminBar.classList.add("visible");
-          el.iconLock.classList.add("hidden");
-          el.iconUnlock.classList.remove("hidden");
-          el.btnAdmin.classList.add("accent-active");
-
-          el.entryView.classList.add("hidden");
-          el.entryEditor.classList.remove("hidden");
-
-          const key = formatDateKey(state.currentDate);
-          el.entryEditor.value = state.posts[key] || "";
-          autoResizeEditor();
-
-          if (focusEditor) {
-            el.entryEditor.focus();
-            const len = el.entryEditor.value.length;
-            el.entryEditor.setSelectionRange(len, len);
-          }
-        } else {
-          el.adminBar.classList.remove("visible");
-          el.iconLock.classList.remove("hidden");
-          el.iconUnlock.classList.add("hidden");
-          el.btnAdmin.classList.remove("accent-active");
-
-          el.entryEditor.classList.add("hidden");
-          el.entryView.classList.remove("hidden");
-
-          const key = formatDateKey(state.currentDate);
-          el.entryView.textContent = state.posts[key] || "";
-        }
+      function openModal(modal) {
+        modal.classList.remove("hidden");
       }
 
-      function renderSheet(transition = null, focusIfUnlocked = false) {
+      function closeModal(modal) {
+        modal.classList.add("hidden");
+      }
+
+      /* =========================================================
+         5. 일력 카드 렌더링
+         ========================================================= */
+      function renderSheet(anim) {
         const update = () => {
           const d = state.currentDate;
+          const key = formatDateKey(d);
           const isSunday = d.getDay() === 0;
+          const text = state.entries[key] || "";
 
           el.dateDay.textContent = String(d.getDate()).padStart(2, "0");
-          el.dateDay.style.color = isSunday ? "var(--accent)" : "var(--ink-primary)";
+          el.dateDay.classList.toggle("sunday", isSunday);
           el.dateYm.textContent = `${d.getFullYear()}. ${String(d.getMonth() + 1).padStart(2, "0")}`;
-          el.dateWeekday.textContent = WEEKDAYS[d.getDay()];
-          el.dateWeekday.style.color = isSunday ? "var(--accent)" : "var(--ink-muted)";
+          el.dateWeekday.textContent = WEEKDAYS_KO[d.getDay()];
+          el.dateWeekday.classList.toggle("sunday", isSunday);
 
-          syncModeUI(focusIfUnlocked);
+          if (state.isAdmin) {
+            el.entryViewer.classList.add("hidden");
+            el.entryEditor.classList.remove("hidden");
+            el.entryEditor.value = text;
+            autoResizeEditor();
+          } else {
+            el.entryEditor.classList.add("hidden");
+            el.entryViewer.classList.remove("hidden");
+            el.entryViewer.textContent = text;
+          }
         };
 
-        if (transition) {
-          const cls =
-            transition === "prev"
-              ? "slide-prev"
-              : transition === "next"
-                ? "slide-next"
-                : "fade-out";
+        if (anim) {
+          const cls = anim === "prev" ? "anim-prev" : anim === "next" ? "anim-next" : "anim-fade";
           el.sheet.classList.add(cls);
           setTimeout(() => {
             update();
@@ -1199,314 +1138,553 @@
         }
       }
 
-      // -------------------------------------------------------
-      // 7. 인라인 노트 자동 저장
-      // -------------------------------------------------------
-      el.entryEditor.addEventListener("input", () => {
-        if (!state.unlocked) return;
-        const key = formatDateKey(state.currentDate);
-        const val = el.entryEditor.value;
-
-        if (val.trim() === "") {
-          delete state.posts[key];
+      function syncAdminUI() {
+        if (state.isAdmin) {
+          el.adminBar.classList.remove("hidden");
+          el.btnLock.classList.add("hidden");
+          renderSheet(null);
+          el.entryEditor.focus();
+          const len = el.entryEditor.value.length;
+          el.entryEditor.setSelectionRange(len, len);
         } else {
-          state.posts[key] = val;
+          el.adminBar.classList.add("hidden");
+          el.btnLock.classList.remove("hidden");
+          setStatus("", "");
+          renderSheet(null);
         }
-
-        autoResizeEditor();
-        saveAdminDraft();
-      });
-
-      window.addEventListener("resize", () => {
-        if (state.unlocked) autoResizeEditor();
-      });
-
-      // -------------------------------------------------------
-      // 8. 관리자 잠금 / 해제 / 내보내기 / 삭제
-      // -------------------------------------------------------
-      function openModal(m) {
-        m.classList.remove("hidden");
       }
 
-      function closeModal(m) {
-        m.classList.add("hidden");
+      /* =========================================================
+         6. 방문자용 데이터 로드 (오직 'self'의 ./posts.json만 요청)
+         ========================================================= */
+      function normalizePostsData(raw) {
+        if (!raw || typeof raw !== "object") return;
+        if (raw.theme && VALID_THEMES.includes(raw.theme)) {
+          applyTheme(raw.theme);
+        }
+        const source = raw.entries && typeof raw.entries === "object" ? raw.entries : raw;
+        const cleaned = {};
+        Object.keys(source).forEach((k) => {
+          if (/^\d{4}-\d{2}-\d{2}$/.test(k)) {
+            const val = source[k];
+            if (typeof val === "string" && val.trim() !== "") {
+              cleaned[k] = val;
+            } else if (val && typeof val === "object" && typeof val.content === "string" && val.content.trim() !== "") {
+              cleaned[k] = val.content;
+            }
+          }
+        });
+        state.entries = cleaned;
       }
 
-      function lockAdmin() {
-        state.unlocked = false;
-        el.entryEditor.blur();
-        syncModeUI(false);
+      async function loadPublicPosts() {
+        try {
+          const res = await fetch(`./posts.json?t=${Date.now()}`, {
+            cache: "no-store",
+            referrerPolicy: "no-referrer"
+          });
+          if (!res.ok) return;
+          const data = await res.json();
+          normalizePostsData(data);
+          renderSheet(null);
+        } catch (_) {
+          // posts.json이 아직 없거나 로컬 파일로 연 경우 조용히 빈 일력 유지
+        }
       }
 
-      el.btnAdmin.addEventListener("click", () => {
-        if (state.unlocked) {
-          lockAdmin();
-        } else {
-          el.pwInput.value = "";
-          el.pwInput.classList.remove("shake");
-          openModal(el.modalPassword);
-          setTimeout(() => el.pwInput.focus(), 30);
+      /* =========================================================
+         7. 관리자 전용 GitHub API 통신 (검증, 최신 로드, 실시간 푸시)
+         ========================================================= */
+      function ghHeaders(token) {
+        return {
+          "Accept": "application/vnd.github+json",
+          "Authorization": `Bearer ${token}`,
+          "X-GitHub-Api-Version": "2022-11-28"
+        };
+      }
+
+      async function verifyAndLoadFromGitHub(token, owner, repo) {
+        // 1) 저장소 접근 및 토큰 유효성 검증
+        const repoRes = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`, {
+          headers: ghHeaders(token),
+          referrerPolicy: "no-referrer"
+        });
+
+        if (repoRes.status === 401) {
+          throw new Error("토큰이 올바르지 않거나 만료되었습니다.");
         }
-      });
-
-      el.btnLockTop.addEventListener("click", lockAdmin);
-      el.pwCancel.addEventListener("click", () => closeModal(el.modalPassword));
-
-      el.pwForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const digest = await sha256Hex(el.pwInput.value);
-        if (digest === ADMIN_DIGEST) {
-          state.unlocked = true;
-          el.pwInput.value = "";
-          closeModal(el.modalPassword);
-          syncModeUI(true);
-        } else {
-          el.pwInput.classList.remove("shake");
-          void el.pwInput.offsetWidth;
-          el.pwInput.classList.add("shake");
-          el.pwInput.select();
+        if (repoRes.status === 404) {
+          throw new Error("저장소를 찾을 수 없습니다. 아이디와 저장소 이름을 확인해 주세요.");
         }
-      });
+        if (!repoRes.ok) {
+          throw new Error(`인증 실패 (HTTP ${repoRes.status})`);
+        }
 
-      // 테마 전환 (관리자 전용)
-      el.themeDots.addEventListener("click", (e) => {
-        const dot = e.target.closest(".theme-dot");
-        if (!dot || !state.unlocked) return;
-        applyTheme(dot.dataset.theme);
-        saveAdminDraft();
-      });
-
-      // 현재 날짜 기록 삭제
-      el.btnClear.addEventListener("click", () => {
-        if (!state.unlocked) return;
-        const key = formatDateKey(state.currentDate);
-        if (!state.posts[key]) return;
-        openModal(el.modalConfirm);
-      });
-
-      el.confirmCancel.addEventListener("click", () => closeModal(el.modalConfirm));
-      el.confirmOk.addEventListener("click", () => {
-        if (!state.unlocked) return;
-        const key = formatDateKey(state.currentDate);
-        delete state.posts[key];
-        el.entryEditor.value = "";
-        autoResizeEditor();
-        saveAdminDraft();
-        closeModal(el.modalConfirm);
-        el.entryEditor.focus();
-      });
-
-      // posts.json 내보내기
-      el.btnExport.addEventListener("click", () => {
-        if (!state.unlocked) return;
-        const payload = JSON.stringify(
-          { theme: state.theme, posts: state.posts },
-          null,
-          2
+        // 2) CDN 캐시 없이 GitHub API에서 최신 posts.json 직접 로드
+        const fileRes = await fetch(
+          `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/posts.json?t=${Date.now()}`,
+          {
+            headers: ghHeaders(token),
+            cache: "no-store",
+            referrerPolicy: "no-referrer"
+          }
         );
-        const blob = new Blob([payload], { type: "application/json;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "posts.json";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-      });
 
-      // -------------------------------------------------------
-      // 9. 아카이브 모달 (달력 <-> 시간순 목록)
-      // -------------------------------------------------------
+        if (fileRes.ok) {
+          const fileJson = await fileRes.json();
+          state.fileSha = fileJson.sha || null;
+          if (fileJson.content) {
+            const decoded = base64ToUtf8(fileJson.content);
+            normalizePostsData(JSON.parse(decoded));
+          }
+        } else if (fileRes.status === 404) {
+          state.fileSha = null;
+        } else {
+          throw new Error("posts.json을 불러오지 못했습니다. 토큰의 Contents 권한을 확인해 주세요.");
+        }
+      }
+
+      async function publishToGitHub() {
+        if (!state.isAdmin || state.isSaving) return;
+
+        // 로컬 미리보기 모드
+        if (state.isLocalPreview) {
+          state.isDirty = false;
+          setStatus("saved", "미리보기 저장됨");
+          return;
+        }
+
+        state.isSaving = true;
+        setStatus("saving", "저장 중...");
+
+        const payloadObj = {
+          theme: state.theme,
+          entries: state.entries
+        };
+        const contentB64 = utf8ToBase64(JSON.stringify(payloadObj, null, 2));
+
+        const body = {
+          message: `Update daily entry (${formatDateKey(state.currentDate)})`,
+          content: contentB64
+        };
+        if (state.fileSha) {
+          body.sha = state.fileSha;
+        }
+
+        try {
+          const url = `https://api.github.com/repos/${encodeURIComponent(state.owner)}/${encodeURIComponent(state.repo)}/contents/posts.json`;
+          const res = await fetch(url, {
+            method: "PUT",
+            headers: {
+              ...ghHeaders(state.token),
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify(body),
+            referrerPolicy: "no-referrer"
+          });
+
+          if (res.status === 403 || res.status === 401) {
+            setStatus("error", "쓰기 권한(Contents: Read and write)이 없습니다.");
+            return;
+          }
+
+          if (res.status === 409) {
+            // 다른 기기에서 먼저 수정된 경우 최신 SHA를 다시 가져와 1회 재시도
+            const latestRes = await fetch(`${url}?t=${Date.now()}`, {
+              headers: ghHeaders(state.token),
+              cache: "no-store",
+              referrerPolicy: "no-referrer"
+            });
+            if (latestRes.ok) {
+              const latestJson = await latestRes.json();
+              state.fileSha = latestJson.sha;
+              body.sha = state.fileSha;
+              const retryRes = await fetch(url, {
+                method: "PUT",
+                headers: {
+                  ...ghHeaders(state.token),
+                  "Content-Type": "application/json"
+                },
+                body: JSON.stringify(body),
+                referrerPolicy: "no-referrer"
+              });
+              if (retryRes.ok) {
+                const retryJson = await retryRes.json();
+                state.fileSha = retryJson.content?.sha || state.fileSha;
+                state.isDirty = false;
+                setStatus("saved", "반영 완료 (1분 내 전체 적용)");
+                return;
+              }
+            }
+            setStatus("error", "충돌이 발생했습니다. 다시 시도해 주세요.");
+            return;
+          }
+
+          if (!res.ok) {
+            setStatus("error", `저장 실패 (HTTP ${res.status})`);
+            return;
+          }
+
+          const result = await res.json();
+          state.fileSha = result.content?.sha || state.fileSha;
+          state.isDirty = false;
+          setStatus("saved", "반영 완료 (1분 내 전체 적용)");
+        } catch (_) {
+          setStatus("error", "네트워크 오류가 발생했습니다.");
+        } finally {
+          state.isSaving = false;
+        }
+      }
+
+      /* =========================================================
+         8. 아카이브 모달 렌더링 (달력 / 목록)
+         ========================================================= */
+      function renderArchive() {
+        const isCal = state.archiveTab === "cal";
+        el.tabCal.classList.toggle("active", isCal);
+        el.tabCal.setAttribute("aria-selected", String(isCal));
+        el.tabList.classList.toggle("active", !isCal);
+        el.tabList.setAttribute("aria-selected", String(!isCal));
+
+        el.archiveCalView.classList.toggle("hidden", !isCal);
+        el.archiveListView.classList.toggle("hidden", isCal);
+
+        if (isCal) {
+          renderArchiveCalendar();
+        } else {
+          renderArchiveList();
+        }
+      }
+
       function renderArchiveCalendar() {
         const view = state.archiveViewDate;
         const year = view.getFullYear();
         const month = view.getMonth();
-        el.archiveMonthLabel.textContent = `${year}. ${String(month + 1).padStart(2, "0")}`;
+        el.calMonthLabel.textContent = `${year}. ${String(month + 1).padStart(2, "0")}`;
 
         const firstDay = new Date(year, month, 1).getDay();
         const daysInMonth = new Date(year, month + 1, 0).getDate();
         const selectedKey = formatDateKey(state.currentDate);
         const todayKey = formatDateKey(new Date());
 
-        el.archiveGrid.innerHTML = "";
+        el.calGrid.innerHTML = "";
         for (let i = 0; i < firstDay; i++) {
-          el.archiveGrid.appendChild(document.createElement("div"));
+          el.calGrid.appendChild(document.createElement("div"));
         }
 
         for (let day = 1; day <= daysInMonth; day++) {
           const d = new Date(year, month, day);
           const key = formatDateKey(d);
-          const hasPost = Boolean(state.posts[key] && state.posts[key].trim());
-
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "cal-day";
+          btn.className = "cal-cell";
           if (key === todayKey) btn.classList.add("today");
           if (key === selectedKey) btn.classList.add("selected");
+          if (state.entries[key]) btn.classList.add("has-entry");
 
           const num = document.createElement("span");
           num.textContent = String(day);
-          btn.appendChild(num);
-
           const dot = document.createElement("span");
-          dot.className = hasPost ? "cal-dot" : "cal-dot-spacer";
+          dot.className = "cal-dot";
+          btn.appendChild(num);
           btn.appendChild(dot);
 
           btn.addEventListener("click", () => {
             state.currentDate = d;
-            renderSheet("fade", state.unlocked);
+            renderSheet("fade");
             closeModal(el.modalArchive);
           });
-
-          el.archiveGrid.appendChild(btn);
+          el.calGrid.appendChild(btn);
         }
       }
 
       function renderArchiveList() {
-        el.archiveListView.innerHTML = "";
-        const keys = Object.keys(state.posts)
-          .filter((k) => state.posts[k] && state.posts[k].trim())
+        const keys = Object.keys(state.entries)
+          .filter((k) => state.entries[k] && state.entries[k].trim() !== "")
           .sort((a, b) => (a < b ? 1 : -1));
 
+        el.archiveListView.innerHTML = "";
+        if (keys.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "archive-empty";
+          empty.textContent = "기록된 날짜가 없습니다.";
+          el.archiveListView.appendChild(empty);
+          return;
+        }
+
         keys.forEach((key) => {
-          const item = document.createElement("button");
-          item.type = "button";
-          item.className = "index-item";
+          const d = parseDateKey(key);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "archive-item";
 
-          const dateSpan = document.createElement("span");
-          dateSpan.className = "index-item-date";
-          dateSpan.textContent = key.replace(/-/g, ". ");
+          const dateEl = document.createElement("div");
+          dateEl.className = "archive-item-date";
+          dateEl.textContent = `${key.replace(/-/g, ". ")} (${WEEKDAYS_KO[d.getDay()]})`;
 
-          const previewSpan = document.createElement("span");
-          previewSpan.className = "index-item-preview";
-          previewSpan.textContent = state.posts[key].trim().split("\n")[0];
+          const previewEl = document.createElement("div");
+          previewEl.className = "archive-item-preview";
+          previewEl.textContent = state.entries[key].split("\n")[0];
 
-          item.appendChild(dateSpan);
-          item.appendChild(previewSpan);
-          item.addEventListener("click", () => {
-            state.currentDate = parseDateKey(key);
-            renderSheet("fade", state.unlocked);
+          btn.appendChild(dateEl);
+          btn.appendChild(previewEl);
+
+          btn.addEventListener("click", () => {
+            state.currentDate = d;
+            renderSheet("fade");
             closeModal(el.modalArchive);
           });
-
-          el.archiveListView.appendChild(item);
+          el.archiveListView.appendChild(btn);
         });
       }
 
-      function updateArchiveView() {
-        if (state.archiveMode === "calendar") {
-          el.archiveCalView.classList.remove("hidden");
-          el.archiveListView.classList.add("hidden");
-          el.archiveMonthControls.classList.remove("hidden");
-          el.iconViewList.classList.remove("hidden");
-          el.iconViewCal.classList.add("hidden");
-          renderArchiveCalendar();
-        } else {
-          el.archiveCalView.classList.add("hidden");
-          el.archiveListView.classList.remove("hidden");
-          el.archiveMonthControls.classList.add("hidden");
-          el.iconViewList.classList.add("hidden");
-          el.iconViewCal.classList.remove("hidden");
-          renderArchiveList();
-        }
+      /* =========================================================
+         9. 이벤트 바인딩
+         ========================================================= */
+      function goPrev() {
+        state.currentDate = addDays(state.currentDate, -1);
+        renderSheet("prev");
       }
 
-      el.btnArchive.addEventListener("click", () => {
-        state.archiveViewDate = new Date(
-          state.currentDate.getFullYear(),
-          state.currentDate.getMonth(),
-          1
-        );
-        updateArchiveView();
-        openModal(el.modalArchive);
-      });
-
-      el.btnArchiveToggle.addEventListener("click", () => {
-        state.archiveMode = state.archiveMode === "calendar" ? "list" : "calendar";
-        updateArchiveView();
-      });
-
-      el.archivePrevMonth.addEventListener("click", () => {
-        state.archiveViewDate = new Date(
-          state.archiveViewDate.getFullYear(),
-          state.archiveViewDate.getMonth() - 1,
-          1
-        );
-        renderArchiveCalendar();
-      });
-
-      el.archiveNextMonth.addEventListener("click", () => {
-        state.archiveViewDate = new Date(
-          state.archiveViewDate.getFullYear(),
-          state.archiveViewDate.getMonth() + 1,
-          1
-        );
-        renderArchiveCalendar();
-      });
-
-      el.closeArchive.addEventListener("click", () => closeModal(el.modalArchive));
-
-      // -------------------------------------------------------
-      // 10. 날짜 이동, 키보드 단축키, 모바일 스와이프
-      // -------------------------------------------------------
-      const goPrev = () => {
-        state.currentDate = addDays(state.currentDate, -1);
-        renderSheet("prev", state.unlocked);
-      };
-
-      const goNext = () => {
+      function goNext() {
         state.currentDate = addDays(state.currentDate, 1);
-        renderSheet("next", state.unlocked);
-      };
-
-      const goToday = () => {
-        state.currentDate = new Date();
-        renderSheet("fade", state.unlocked);
-      };
+        renderSheet("next");
+      }
 
       el.btnPrev.addEventListener("click", goPrev);
       el.btnNext.addEventListener("click", goNext);
-      el.btnToday.addEventListener("click", goToday);
+      el.btnToday.addEventListener("click", () => {
+        state.currentDate = new Date();
+        renderSheet("fade");
+      });
 
-      [el.modalArchive, el.modalPassword, el.modalConfirm].forEach((m) => {
+      /* 아카이브 모달 */
+      el.btnArchive.addEventListener("click", () => {
+        state.archiveViewDate = new Date(state.currentDate.getFullYear(), state.currentDate.getMonth(), 1);
+        renderArchive();
+        openModal(el.modalArchive);
+      });
+      el.closeArchive.addEventListener("click", () => closeModal(el.modalArchive));
+      el.tabCal.addEventListener("click", () => {
+        state.archiveTab = "cal";
+        renderArchive();
+      });
+      el.tabList.addEventListener("click", () => {
+        state.archiveTab = "list";
+        renderArchive();
+      });
+      el.calPrev.addEventListener("click", () => {
+        state.archiveViewDate = new Date(state.archiveViewDate.getFullYear(), state.archiveViewDate.getMonth() - 1, 1);
+        renderArchiveCalendar();
+      });
+      el.calNext.addEventListener("click", () => {
+        state.archiveViewDate = new Date(state.archiveViewDate.getFullYear(), state.archiveViewDate.getMonth() + 1, 1);
+        renderArchiveCalendar();
+      });
+
+      /* 관리자 인증 모달 열기 (일반 방문자는 이 버튼을 누르지 않으므로 localStorage 접근 0건) */
+      el.btnLock.addEventListener("click", () => {
+        el.authError.classList.add("hidden");
+        el.authError.textContent = "";
+        el.inputOwner.value = state.owner;
+        el.inputRepo.value = state.repo;
+
+        if (!detected.isGitHubPages) {
+          el.repoFields.classList.remove("hidden");
+          el.btnLocalPreview.classList.remove("hidden");
+        } else {
+          el.repoFields.classList.add("hidden");
+          el.btnLocalPreview.classList.add("hidden");
+        }
+
+        // 관리자가 이전에 '이 기기에 토큰 기억하기'를 체크한 경우에만 복원
+        try {
+          const savedToken = localStorage.getItem(STORAGE_KEY_TOKEN);
+          const savedRepo = localStorage.getItem(STORAGE_KEY_REPO);
+          if (savedToken) {
+            el.inputToken.value = savedToken;
+            el.inputRemember.checked = true;
+          } else {
+            el.inputToken.value = "";
+            el.inputRemember.checked = false;
+          }
+          if (!detected.isGitHubPages && savedRepo) {
+            const parsed = JSON.parse(savedRepo);
+            if (parsed.owner) el.inputOwner.value = parsed.owner;
+            if (parsed.repo) el.inputRepo.value = parsed.repo;
+          }
+        } catch (_) {
+          el.inputToken.value = "";
+          el.inputRemember.checked = false;
+        }
+
+        openModal(el.modalAuth);
+        el.inputToken.focus();
+      });
+
+      el.closeAuth.addEventListener("click", () => closeModal(el.modalAuth));
+
+      el.toggleRepoFields.addEventListener("click", () => {
+        el.repoFields.classList.toggle("hidden");
+      });
+
+      el.authForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const token = el.inputToken.value.trim();
+        const owner = el.inputOwner.value.trim();
+        const repo = el.inputRepo.value.trim();
+
+        if (!token) return;
+        if (!owner || !repo) {
+          el.repoFields.classList.remove("hidden");
+          el.authError.textContent = "GitHub 아이디와 저장소 이름을 입력해 주세요.";
+          el.authError.classList.remove("hidden");
+          return;
+        }
+
+        el.btnAuthSubmit.disabled = true;
+        el.btnAuthSubmit.textContent = "확인 중...";
+        el.authError.classList.add("hidden");
+
+        try {
+          await verifyAndLoadFromGitHub(token, owner, repo);
+          state.token = token;
+          state.owner = owner;
+          state.repo = repo;
+          state.isAdmin = true;
+          state.isLocalPreview = false;
+          state.isDirty = false;
+
+          try {
+            if (el.inputRemember.checked) {
+              localStorage.setItem(STORAGE_KEY_TOKEN, token);
+              localStorage.setItem(STORAGE_KEY_REPO, JSON.stringify({ owner, repo }));
+            } else {
+              localStorage.removeItem(STORAGE_KEY_TOKEN);
+              localStorage.removeItem(STORAGE_KEY_REPO);
+            }
+          } catch (_) {}
+
+          el.inputToken.value = "";
+          closeModal(el.modalAuth);
+          syncAdminUI();
+          setStatus("saved", "연결됨");
+        } catch (err) {
+          el.authError.textContent = err.message || "인증에 실패했습니다.";
+          el.authError.classList.remove("hidden");
+        } finally {
+          el.btnAuthSubmit.disabled = false;
+          el.btnAuthSubmit.textContent = "잠금 해제";
+        }
+      });
+
+      /* 로컬 미리보기 (GitHub Pages 외부에서만 표시) */
+      el.btnLocalPreview.addEventListener("click", () => {
+        state.isAdmin = true;
+        state.isLocalPreview = true;
+        state.isDirty = false;
+        closeModal(el.modalAuth);
+        syncAdminUI();
+        setStatus("", "로컬 미리보기");
+      });
+
+      /* 인라인 노트 입력 */
+      el.entryEditor.addEventListener("input", () => {
+        if (!state.isAdmin) return;
+        const key = formatDateKey(state.currentDate);
+        const val = el.entryEditor.value;
+        if (val.trim() === "") {
+          delete state.entries[key];
+        } else {
+          state.entries[key] = val;
+        }
+        autoResizeEditor();
+        state.isDirty = true;
+        setStatus("dirty", "저장 전");
+      });
+
+      /* 테마 변경 (관리자 전용) */
+      el.themeDots.addEventListener("click", (e) => {
+        const dot = e.target.closest(".theme-dot");
+        if (!dot || !state.isAdmin) return;
+        applyTheme(dot.dataset.theme);
+        state.isDirty = true;
+        setStatus("dirty", "저장 전");
+      });
+
+      /* 저장 및 반영 */
+      el.btnPublish.addEventListener("click", publishToGitHub);
+
+      /* 현재 날짜 글 삭제 */
+      el.btnDelete.addEventListener("click", () => {
+        if (!state.isAdmin) return;
+        const key = formatDateKey(state.currentDate);
+        if (!state.entries[key] && el.entryEditor.value === "") return;
+        delete state.entries[key];
+        el.entryEditor.value = "";
+        autoResizeEditor();
+        state.isDirty = true;
+        setStatus("dirty", "삭제됨 · 저장 필요");
+      });
+
+      /* 관리자 잠금 (메모리 토큰 즉시 파기) */
+      el.btnLogout.addEventListener("click", () => {
+        state.token = null;
+        state.isAdmin = false;
+        state.isLocalPreview = false;
+        state.isDirty = false;
+        syncAdminUI();
+      });
+
+      /* 모달 바깥 클릭 닫기 */
+      [el.modalArchive, el.modalAuth].forEach((m) => {
         m.addEventListener("click", (e) => {
           if (e.target === m) closeModal(m);
         });
       });
 
+      /* 키보드 단축키 (방향키 이동, Cmd/Ctrl+S 즉시 저장, ESC 닫기) */
       document.addEventListener("keydown", (e) => {
-        const activeTag = document.activeElement ? document.activeElement.tagName : "";
-        if (e.key === "Escape") {
-          [el.modalArchive, el.modalPassword, el.modalConfirm].forEach(closeModal);
+        if (state.isAdmin && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "s") {
+          e.preventDefault();
+          publishToGitHub();
           return;
         }
-        // 노트 입력 중에는 좌우 방향키로 날짜가 넘어가지 않도록 차단
-        if (activeTag === "INPUT" || activeTag === "TEXTAREA") return;
+        if (e.key === "Escape") {
+          closeModal(el.modalArchive);
+          closeModal(el.modalAuth);
+          return;
+        }
+        const tag = document.activeElement ? document.activeElement.tagName : "";
+        if (tag === "INPUT" || tag === "TEXTAREA") return;
         if (e.key === "ArrowLeft") goPrev();
         if (e.key === "ArrowRight") goNext();
       });
 
+      /* 모바일 좌우 스와이프 */
       let touchStartX = 0;
-      let touchStartY = 0;
       el.sheet.addEventListener("touchstart", (e) => {
-        if (document.activeElement === el.entryEditor) return;
         touchStartX = e.changedTouches[0].screenX;
-        touchStartY = e.changedTouches[0].screenY;
       }, { passive: true });
 
       el.sheet.addEventListener("touchend", (e) => {
-        if (document.activeElement === el.entryEditor) return;
-        const dx = e.changedTouches[0].screenX - touchStartX;
-        const dy = e.changedTouches[0].screenY - touchStartY;
-        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-          if (dx > 0) goPrev();
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 55) {
+          if (diff > 0) goPrev();
           else goNext();
         }
       }, { passive: true });
 
-      // 초기화
-      loadInitialData();
+      window.addEventListener("resize", () => {
+        if (state.isAdmin) autoResizeEditor();
+      });
+
+      /* =========================================================
+         10. 초기화
+         ========================================================= */
+      applyTheme(state.theme);
+      renderSheet(null);
+      loadPublicPosts();
     })();
   </script>
 </body>
