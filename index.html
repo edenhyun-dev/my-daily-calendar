@@ -4,12 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <meta name="robots" content="noindex, nofollow" />
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data:; base-uri 'none'; form-action 'none';"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self';"
   />
-  <meta name="theme-color" id="meta-theme-color" content="#FBF9F5" />
+  <meta name="theme-color" id="meta-theme-color" content="#F7F4EB" />
   <title>일력</title>
 
   <style>
@@ -17,7 +16,7 @@
        1. 자체 호스팅 명조체 (외부 서버 요청 0건)
        ========================================================= */
     @font-face {
-      font-family: 'CustomMyeongjo';
+      font-family: 'CustomMyungjo';
       src: url('./font.woff2') format('woff2');
       font-weight: 400;
       font-style: normal;
@@ -25,63 +24,71 @@
     }
 
     /* =========================================================
-       2. 4가지 종이 테마 토큰
+       2. 4가지 종이 테마 CSS 변수
        ========================================================= */
     :root,
     [data-theme="ivory"] {
-      --bg: #FBF9F5;
+      --bg: #F7F4EB;
       --ink: #23211E;
-      --muted: #8A8378;
-      --line: #EAE4D9;
+      --accent: #8C7A6B;
+      --muted: #847C72;
+      --line: rgba(35, 33, 30, 0.11);
       --divider: rgba(35, 33, 30, 0.14);
-      --accent: #A43A2E;
+      --sunday: #A63D33;
       --surface-hover: rgba(35, 33, 30, 0.055);
-      --modal-bg: #FBF9F5;
-      --modal-border: rgba(35, 33, 30, 0.14);
+      --modal-bg: #F7F4EB;
+      --modal-border: rgba(35, 33, 30, 0.15);
       --input-bg: rgba(255, 255, 255, 0.72);
-      --pill-bg: rgba(35, 33, 30, 0.06);
+      --pill-bg: rgba(35, 33, 30, 0.065);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.09);
     }
 
     [data-theme="white"] {
       --bg: #FFFFFF;
       --ink: #1A1A1A;
-      --muted: #888888;
-      --line: #ECECEC;
+      --accent: #767676;
+      --muted: #767676;
+      --line: rgba(26, 26, 26, 0.09);
       --divider: rgba(26, 26, 26, 0.12);
-      --accent: #A43A2E;
+      --sunday: #A63D33;
       --surface-hover: rgba(26, 26, 26, 0.05);
       --modal-bg: #FFFFFF;
       --modal-border: rgba(26, 26, 26, 0.14);
       --input-bg: rgba(26, 26, 26, 0.03);
       --pill-bg: rgba(26, 26, 26, 0.06);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
     }
 
-    [data-theme="stone"] {
-      --bg: #F2F1EE;
-      --ink: #262523;
-      --muted: #7D7A74;
-      --line: #E0DDD6;
-      --divider: rgba(38, 37, 35, 0.14);
-      --accent: #A43A2E;
-      --surface-hover: rgba(38, 37, 35, 0.055);
-      --modal-bg: #F2F1EE;
-      --modal-border: rgba(38, 37, 35, 0.15);
-      --input-bg: rgba(255, 255, 255, 0.65);
-      --pill-bg: rgba(38, 37, 35, 0.06);
+    [data-theme="sepia"] {
+      --bg: #EFE6D5;
+      --ink: #332920;
+      --accent: #8B6F56;
+      --muted: #7D6A58;
+      --line: rgba(51, 41, 32, 0.12);
+      --divider: rgba(51, 41, 32, 0.16);
+      --sunday: #9E3B30;
+      --surface-hover: rgba(51, 41, 32, 0.06);
+      --modal-bg: #EFE6D5;
+      --modal-border: rgba(51, 41, 32, 0.16);
+      --input-bg: rgba(255, 252, 245, 0.62);
+      --pill-bg: rgba(51, 41, 32, 0.07);
+      --shadow: 0 12px 32px rgba(34, 24, 14, 0.12);
     }
 
-    [data-theme="ink"] {
+    [data-theme="dark"] {
       --bg: #181818;
       --ink: #E8E4DC;
-      --muted: #8A857C;
-      --line: #2A2A2A;
-      --divider: rgba(232, 228, 220, 0.14);
-      --accent: #D16254;
+      --accent: #9A948A;
+      --muted: #9A948A;
+      --line: rgba(232, 228, 220, 0.1);
+      --divider: rgba(232, 228, 220, 0.15);
+      --sunday: #D1685B;
       --surface-hover: rgba(232, 228, 220, 0.08);
-      --modal-bg: #202020;
-      --modal-border: rgba(232, 228, 220, 0.14);
-      --input-bg: rgba(0, 0, 0, 0.32);
+      --modal-bg: #20201E;
+      --modal-border: rgba(232, 228, 220, 0.16);
+      --input-bg: rgba(0, 0, 0, 0.34);
       --pill-bg: rgba(232, 228, 220, 0.09);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
     }
 
     /* =========================================================
@@ -100,13 +107,13 @@
     body {
       background-color: var(--bg);
       color: var(--ink);
-      font-family: 'CustomMyeongjo', 'AppleMyungjo', 'NanumMyeongjo', 'Batang', Georgia, serif;
+      font-family: 'CustomMyungjo', 'AppleMyungjo', 'Nanum Myeongjo', 'Batang', Georgia, serif;
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       padding: 20px 22px 32px;
-      transition: background-color 0.3s ease, color 0.3s ease;
+      transition: background-color 0.28s ease, color 0.28s ease;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -142,7 +149,7 @@
       align-items: center;
       justify-content: space-between;
       min-height: 44px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .top-left,
@@ -187,10 +194,6 @@
       transform: scale(0.93);
     }
 
-    .icon-btn.accent {
-      color: var(--accent);
-    }
-
     .icon-btn svg {
       width: 19px;
       height: 19px;
@@ -201,7 +204,7 @@
       stroke-linejoin: round;
     }
 
-    /* 관리자 전용 툴바 (잠금 해제 시 표시) */
+    /* 관리자 전용 툴바 */
     .admin-bar {
       width: 100%;
       max-width: 640px;
@@ -209,9 +212,9 @@
       align-items: center;
       justify-content: space-between;
       padding: 8px 0 14px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       border-bottom: 1px solid var(--divider);
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
@@ -222,10 +225,10 @@
     }
 
     .theme-dot {
-      width: 16px;
-      height: 16px;
+      width: 17px;
+      height: 17px;
       border-radius: 50%;
-      border: 1px solid rgba(130, 125, 115, 0.45);
+      border: 1px solid rgba(130, 122, 110, 0.5);
       transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
@@ -240,35 +243,51 @@
     .admin-actions {
       display: flex;
       align-items: center;
-      gap: 4px;
-    }
-
-    .status-wrap {
-      display: flex;
-      align-items: center;
       gap: 6px;
-      margin-right: 6px;
-      font-size: 0.78rem;
+    }
+
+    .admin-text-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+      background-color: var(--pill-bg);
+      transition: background-color 0.18s ease, opacity 0.18s ease;
+    }
+
+    .admin-text-btn:hover {
+      background-color: var(--surface-hover);
+      opacity: 0.9;
+    }
+
+    .admin-text-btn.primary {
+      background-color: var(--ink);
+      color: var(--bg);
+    }
+
+    .admin-text-btn.primary:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    .admin-text-btn.danger {
+      background: none;
+      color: var(--sunday);
+    }
+
+    .admin-text-btn.danger:hover {
+      background-color: var(--surface-hover);
+    }
+
+    .admin-text-btn.muted {
+      background: none;
       color: var(--muted);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
-    .status-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background-color: var(--muted);
-      flex-shrink: 0;
-    }
-
-    .status-dot.dirty { background-color: #C88A2E; }
-    .status-dot.saving { background-color: var(--accent); animation: pulse 1s infinite ease-in-out; }
-    .status-dot.saved { background-color: #4D8B55; }
-    .status-dot.error { background-color: var(--accent); }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.3; }
+    .admin-text-btn.muted:hover {
+      color: var(--ink);
+      background-color: var(--surface-hover);
     }
 
     /* =========================================================
@@ -280,7 +299,7 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
     }
 
     .notebook.anim-prev {
@@ -297,7 +316,7 @@
       opacity: 0;
     }
 
-    /* 날짜 헤더 */
+    /* 날짜 마스트헤드 */
     .date-header {
       display: flex;
       align-items: flex-end;
@@ -308,7 +327,7 @@
     }
 
     .date-day {
-      font-family: 'CustomMyeongjo', 'Didot', 'Bodoni MT', 'AppleMyungjo', Georgia, serif;
+      font-family: 'CustomMyungjo', 'AppleMyungjo', 'Nanum Myeongjo', 'Batang', Georgia, serif;
       font-weight: 400;
       font-size: 5rem;
       line-height: 0.82;
@@ -317,7 +336,7 @@
     }
 
     .date-day.sunday {
-      color: var(--accent);
+      color: var(--sunday);
     }
 
     @media (min-width: 640px) {
@@ -335,9 +354,8 @@
     }
 
     .date-ym {
-      font-family: 'CustomMyeongjo', 'Didot', 'Bodoni MT', Georgia, serif;
-      font-size: 1.05rem;
-      letter-spacing: 0.1em;
+      font-size: 1.02rem;
+      letter-spacing: 0.08em;
       color: var(--muted);
     }
 
@@ -348,21 +366,52 @@
     }
 
     .date-weekday.sunday {
-      color: var(--accent);
+      color: var(--sunday);
     }
 
-    /* 괘선 본문 영역 (정확한 줄 간격 정렬: 36px) */
+    /* 괘선 본문 영역 */
     .notebook-body {
-      padding-top: 26px;
+      position: relative;
+      padding-top: 24px;
       flex: 1;
+    }
+
+    .entry-title-view {
+      font-size: 1.25rem;
+      line-height: 1.5;
+      color: var(--ink);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+    }
+
+    .entry-title-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--line);
+      outline: none;
+      font-size: 1.22rem;
+      line-height: 1.5;
+      color: var(--ink);
+      padding: 0 0 10px;
+      margin-bottom: 14px;
+      caret-color: var(--accent);
+    }
+
+    .entry-title-input::placeholder {
+      color: var(--muted);
+      opacity: 0.65;
     }
 
     .ruled-surface {
       width: 100%;
-      font-family: 'CustomMyeongjo', 'AppleMyungjo', 'NanumMyeongjo', 'Batang', Georgia, serif;
-      font-size: 1.08rem;
+      font-family: 'CustomMyungjo', 'AppleMyungjo', 'Nanum Myeongjo', 'Batang', Georgia, serif;
+      font-size: 1.06rem;
       line-height: 36px;
-      min-height: 360px; /* 10줄 */
+      min-height: 360px;
       color: var(--ink);
       letter-spacing: -0.01em;
       word-break: keep-all;
@@ -381,9 +430,9 @@
 
     @media (min-width: 640px) {
       .ruled-surface {
-        font-size: 1.15rem;
+        font-size: 1.14rem;
         line-height: 40px;
-        min-height: 400px; /* 10줄 */
+        min-height: 400px;
         background-image: repeating-linear-gradient(
           to bottom,
           transparent 0px,
@@ -407,7 +456,220 @@
     }
 
     /* =========================================================
-       6. 하단 미니멀 푸터 (관리자 자물쇠)
+       6. 로컬 ./retriever.png 종이 블렌딩 & 골든 리트리버 UI
+       ========================================================= */
+    .retriever-img {
+      display: block;
+      height: auto;
+      mix-blend-mode: multiply;
+      opacity: 0.92;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, filter 0.25s ease;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    [data-theme="dark"] .retriever-img {
+      filter: invert(1) contrast(1.05);
+      mix-blend-mode: screen;
+      opacity: 0.88;
+    }
+
+    /* 글 없는 날의 수호견 */
+    .empty-guardian {
+      position: absolute;
+      inset: 24px 0 0 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 16px 36px;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .guardian-dog-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: auto;
+      color: var(--ink);
+    }
+
+    .guardian-img {
+      width: 170px;
+      max-width: 55vw;
+    }
+
+    @media (min-width: 640px) {
+      .guardian-img {
+        width: 188px;
+      }
+    }
+
+    .guardian-fallback-svg {
+      width: 84px;
+      height: 84px;
+      color: var(--accent);
+      opacity: 0.72;
+      margin-bottom: 6px;
+    }
+
+    .guardian-dog-btn:hover .guardian-img,
+    .guardian-dog-btn:hover .guardian-fallback-svg {
+      transform: translateY(-2px);
+    }
+
+    .guardian-dog-btn.petted .guardian-img,
+    .guardian-dog-btn.petted .guardian-fallback-svg {
+      animation: dogBounceTilt 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .guardian-caption {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--muted);
+      text-align: center;
+      max-width: 300px;
+      word-break: keep-all;
+      background-color: var(--bg);
+      padding: 2px 10px;
+      border-radius: 6px;
+    }
+
+    .micro-toast {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      font-size: 0.76rem;
+      color: var(--ink);
+      background-color: var(--modal-bg);
+      border: 1px solid var(--divider);
+      border-radius: 9999px;
+      padding: 3px 10px;
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .micro-toast.show {
+      animation: microToastFade 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 하단 빼꼼 이스터에그 */
+    .peeking-dog-wrap {
+      position: fixed;
+      right: 16px;
+      bottom: 0;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      pointer-events: none;
+      transform: translateY(120%);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (min-width: 640px) {
+      .peeking-dog-wrap {
+        right: 32px;
+      }
+    }
+
+    .peeking-dog-wrap.open {
+      transform: translateY(0);
+    }
+
+    .peek-bubble {
+      pointer-events: auto;
+      position: relative;
+      max-width: 244px;
+      background-color: var(--modal-bg);
+      color: var(--ink);
+      border: 1px solid var(--modal-border);
+      border-radius: 12px;
+      padding: 11px 28px 11px 14px;
+      margin-bottom: 4px;
+      box-shadow: var(--shadow);
+      font-size: 0.84rem;
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    .peek-close {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .peek-close:hover {
+      background-color: var(--surface-hover);
+      color: var(--ink);
+    }
+
+    .peek-dog-btn {
+      pointer-events: auto;
+      display: block;
+      line-height: 0;
+      margin-right: 4px;
+    }
+
+    .peek-img {
+      width: 124px;
+    }
+
+    @media (min-width: 640px) {
+      .peek-img {
+        width: 138px;
+      }
+    }
+
+    .peek-fallback-svg {
+      width: 64px;
+      height: 64px;
+      color: var(--accent);
+      margin: 8px 16px 10px 0;
+    }
+
+    .peek-dog-btn.wiggle .peek-img,
+    .peek-dog-btn.wiggle .peek-fallback-svg {
+      animation: dogTilt 0.42s ease-in-out;
+    }
+
+    @keyframes dogBounceTilt {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      35% { transform: translateY(-7px) rotate(-3deg); }
+      70% { transform: translateY(-2px) rotate(2.5deg); }
+    }
+
+    @keyframes dogTilt {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      30% { transform: rotate(-5deg) translateY(-2px); }
+      70% { transform: rotate(4deg) translateY(-1px); }
+    }
+
+    @keyframes microToastFade {
+      0% { opacity: 0; transform: translateY(6px); }
+      18% { opacity: 1; transform: translateY(-4px); }
+      80% { opacity: 1; transform: translateY(-8px); }
+      100% { opacity: 0; transform: translateY(-14px); }
+    }
+
+    /* =========================================================
+       7. 하단 푸터 (발바닥 이스터에그 & 관리자 자물쇠)
        ========================================================= */
     .bottom-bar {
       width: 100%;
@@ -415,106 +677,108 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 8px;
       padding-top: 28px;
     }
 
+    .paw-btn,
     .lock-btn {
-      opacity: 0.45;
+      opacity: 0.42;
     }
 
-    .lock-btn:hover {
+    .paw-btn:hover,
+    .paw-btn.active,
+    .lock-btn:hover,
+    .lock-btn.active {
       opacity: 1;
+      color: var(--ink);
     }
 
     /* =========================================================
-       7. 모달 공통 (글 목록 / 달력 아카이브 & 관리자 인증)
+       8. 모달 (글 목록/달력 아카이브 & 관리자 인증)
        ========================================================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 50;
-      background-color: rgba(15, 14, 12, 0.42);
-      backdrop-filter: blur(3px);
+      z-index: 60;
+      background-color: rgba(0, 0, 0, 0.36);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 20px;
+      backdrop-filter: blur(2px);
     }
 
     .modal-card {
       width: 100%;
       max-width: 420px;
+      max-height: 82dvh;
+      display: flex;
+      flex-direction: column;
       background-color: var(--modal-bg);
       color: var(--ink);
       border: 1px solid var(--modal-border);
       border-radius: 14px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
-      padding: 20px 22px 22px;
-      max-height: 82dvh;
-      display: flex;
-      flex-direction: column;
+      padding: 20px;
+      box-shadow: var(--shadow);
     }
 
     .modal-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
-      flex-shrink: 0;
+      margin-bottom: 16px;
     }
 
     .modal-title {
-      font-size: 0.98rem;
-      font-weight: 500;
-      letter-spacing: -0.01em;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
     }
 
     /* 아카이브 탭 토글 */
     .view-toggle {
       display: inline-flex;
-      border: 1px solid var(--divider);
+      gap: 4px;
+      background-color: var(--pill-bg);
+      padding: 3px;
       border-radius: 9999px;
-      padding: 2px;
-      gap: 2px;
     }
 
     .view-toggle button {
-      padding: 5px 13px;
+      padding: 5px 14px;
       border-radius: 9999px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--muted);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      transition: background-color 0.18s ease, color 0.18s ease;
     }
 
     .view-toggle button.active {
-      background-color: var(--ink);
-      color: var(--bg);
+      background-color: var(--modal-bg);
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     }
 
-    /* 글 목록 뷰 */
     .list-meta {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--muted);
       margin-bottom: 10px;
       padding-left: 2px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     .archive-list {
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      padding-right: 2px;
+      gap: 6px;
+      max-height: 54dvh;
     }
 
     .archive-item {
       width: 100%;
       text-align: left;
-      padding: 12px 14px;
+      padding: 12px;
       border-radius: 10px;
-      border: 1px solid var(--divider);
+      border: 1px solid transparent;
       transition: background-color 0.16s ease, border-color 0.16s ease;
     }
 
@@ -523,21 +787,28 @@
     }
 
     .archive-item.current {
-      border-color: var(--ink);
+      border-color: var(--divider);
       background-color: var(--surface-hover);
     }
 
     .archive-item-date {
-      font-size: 0.8rem;
-      letter-spacing: 0.05em;
+      font-size: 0.78rem;
       color: var(--muted);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    .archive-item-title {
+      font-size: 0.94rem;
+      color: var(--ink);
+      margin-bottom: 3px;
+      word-break: keep-all;
     }
 
     .archive-item-preview {
-      font-size: 0.95rem;
-      line-height: 1.55;
-      color: var(--ink);
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--muted);
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -546,13 +817,13 @@
     }
 
     .archive-empty {
+      padding: 36px 12px;
       text-align: center;
-      padding: 44px 12px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--muted);
     }
 
-    /* 달력 뷰 */
+    /* 달력 탭 */
     .cal-nav {
       display: flex;
       align-items: center;
@@ -561,8 +832,8 @@
     }
 
     .cal-month-label {
-      font-size: 1rem;
-      letter-spacing: 0.08em;
+      font-size: 0.96rem;
+      letter-spacing: 0.06em;
     }
 
     .cal-weekdays {
@@ -574,10 +845,6 @@
       margin-bottom: 6px;
     }
 
-    .cal-weekdays span:first-child {
-      color: var(--accent);
-    }
-
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
@@ -585,13 +852,14 @@
     }
 
     .cal-cell {
-      height: 40px;
+      aspect-ratio: 1;
       border-radius: 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 0.88rem;
+      gap: 3px;
+      font-size: 0.86rem;
       color: var(--ink);
       transition: background-color 0.16s ease;
     }
@@ -601,22 +869,18 @@
     }
 
     .cal-cell.today {
-      border: 1px solid var(--muted);
-      font-weight: 600;
+      border: 1px solid var(--divider);
     }
 
     .cal-cell.selected {
       background-color: var(--ink);
       color: var(--bg);
-      border-color: var(--ink);
-      font-weight: 600;
     }
 
     .cal-dot {
       width: 4px;
       height: 4px;
       border-radius: 50%;
-      margin-top: 3px;
       background-color: transparent;
     }
 
@@ -628,12 +892,18 @@
       background-color: var(--bg);
     }
 
-    /* 관리자 로그인 & 삭제 확인 폼 */
+    /* 인증 폼 */
     .form-stack {
       display: flex;
       flex-direction: column;
       gap: 12px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 5px;
     }
 
     .field-input {
@@ -645,7 +915,6 @@
       color: var(--ink);
       font-size: 0.88rem;
       outline: none;
-      transition: border-color 0.2s ease;
     }
 
     .field-input:focus {
@@ -656,41 +925,27 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       color: var(--muted);
       cursor: pointer;
       user-select: none;
     }
 
-    .checkbox-row input {
-      width: 15px;
-      height: 15px;
-      accent-color: var(--ink);
-    }
-
-    .repo-toggle {
-      align-self: flex-start;
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .repo-fields {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+    .form-error {
+      font-size: 0.82rem;
+      color: var(--sunday);
+      line-height: 1.45;
     }
 
     .primary-btn {
       width: 100%;
-      padding: 11px 16px;
+      padding: 11px;
       border-radius: 10px;
       background-color: var(--ink);
       color: var(--bg);
-      font-size: 0.88rem;
-      font-weight: 500;
-      transition: opacity 0.2s ease;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      transition: opacity 0.18s ease;
     }
 
     .primary-btn:hover {
@@ -699,64 +954,42 @@
 
     .primary-btn:disabled {
       opacity: 0.5;
-      cursor: not-allowed;
+      cursor: default;
     }
 
-    .subtle-btn {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--divider);
-      color: var(--muted);
+    /* =========================================================
+       9. 하단 상태 토스트
+       ========================================================= */
+    .toast-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 16px);
+      z-index: 80;
+      background-color: var(--ink);
+      color: var(--bg);
+      padding: 9px 18px;
+      border-radius: 9999px;
       font-size: 0.82rem;
-      transition: background-color 0.2s ease;
+      letter-spacing: 0.02em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      box-shadow: var(--shadow);
+      white-space: nowrap;
     }
 
-    .subtle-btn:hover {
-      background-color: var(--surface-hover);
-    }
-
-    .danger-btn {
-      width: 100%;
-      padding: 11px 16px;
-      border-radius: 10px;
-      background-color: var(--accent);
-      color: #FFFFFF;
-      font-size: 0.88rem;
-      font-weight: 500;
-      transition: opacity 0.2s ease;
-    }
-
-    .danger-btn:hover {
-      opacity: 0.9;
-    }
-
-    .confirm-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 4px;
-    }
-
-    .confirm-desc {
-      font-size: 0.86rem;
-      line-height: 1.5;
-      color: var(--muted);
-    }
-
-    .form-error {
-      font-size: 0.8rem;
-      color: var(--accent);
-      line-height: 1.4;
+    .toast-bar.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
     }
   </style>
 </head>
 <body>
-
   <!-- =========================================================
-       상단 내비게이션 바 (이전/다음 날, 오늘 복귀, 글 목록)
+       상단 헤더: 날짜 이동 / 오늘 / 아카이브 목록
        ========================================================= -->
-  <header class="top-bar" aria-label="일력 탐색">
+  <header class="top-bar">
     <div class="top-left">
       <button id="btn-prev" type="button" class="icon-btn" title="이전 날" aria-label="이전 날">
         <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
@@ -764,11 +997,11 @@
       <button id="btn-next" type="button" class="icon-btn" title="다음 날" aria-label="다음 날">
         <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
       </button>
-      <button id="btn-today" type="button" class="today-pill hidden" title="오늘로 이동">오늘</button>
+      <button id="btn-today" type="button" class="today-pill hidden">오늘</button>
     </div>
 
     <div class="top-right">
-      <button id="btn-archive" type="button" class="icon-btn" title="글 목록" aria-label="글 목록">
+      <button id="btn-archive" type="button" class="icon-btn" title="글 목록 및 달력" aria-label="글 목록 및 달력">
         <svg viewBox="0 0 24 24">
           <line x1="8" y1="6" x2="21" y2="6"></line>
           <line x1="8" y1="12" x2="21" y2="12"></line>
@@ -782,88 +1015,153 @@
   </header>
 
   <!-- =========================================================
-       관리자 전용 툴바 (잠금 해제 시에만 표시)
+       관리자 전용 툴바 (인증 시 표시)
        ========================================================= -->
-  <section id="admin-bar" class="admin-bar hidden" aria-label="관리자 도구">
-    <div id="theme-dots" class="theme-dots" role="group" aria-label="종이 테마">
-      <button type="button" class="theme-dot" data-theme="ivory" title="Warm Paper" style="background:#FBF9F5;"></button>
-      <button type="button" class="theme-dot" data-theme="white" title="Pure White" style="background:#FFFFFF;"></button>
-      <button type="button" class="theme-dot" data-theme="stone" title="Soft Stone" style="background:#F2F1EE;"></button>
-      <button type="button" class="theme-dot" data-theme="ink" title="Midnight Ink" style="background:#181818;"></button>
+  <div id="admin-bar" class="admin-bar hidden">
+    <div id="theme-dots" class="theme-dots" role="group" aria-label="종이 테마 선택">
+      <button type="button" class="theme-dot active" data-theme="ivory" style="background-color:#F7F4EB;" title="아이보리" aria-label="아이보리"></button>
+      <button type="button" class="theme-dot" data-theme="white" style="background-color:#FFFFFF;" title="화이트" aria-label="화이트"></button>
+      <button type="button" class="theme-dot" data-theme="sepia" style="background-color:#EFE6D5;" title="세피아" aria-label="세피아"></button>
+      <button type="button" class="theme-dot" data-theme="dark" style="background-color:#181818;" title="다크" aria-label="다크"></button>
     </div>
 
     <div class="admin-actions">
-      <div class="status-wrap" aria-live="polite">
-        <span id="status-dot" class="status-dot"></span>
-        <span id="status-text"></span>
-      </div>
-
-      <button id="btn-publish" type="button" class="icon-btn" title="저장 (Cmd/Ctrl+S)" aria-label="저장">
-        <svg viewBox="0 0 24 24">
-          <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
-          <polyline points="17 21 17 13 7 13 7 21"></polyline>
-          <polyline points="7 3 7 8 15 8"></polyline>
-        </svg>
-      </button>
-
-      <button id="btn-delete" type="button" class="icon-btn" title="현재 날 글 삭제" aria-label="현재 날 글 삭제">
-        <svg viewBox="0 0 24 24">
-          <polyline points="3 6 5 6 21 6"></polyline>
-          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
-          <path d="M10 11v6"></path>
-          <path d="M14 11v6"></path>
-          <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
-        </svg>
-      </button>
-
-      <button id="btn-logout" type="button" class="icon-btn accent" title="관리자 잠금" aria-label="관리자 잠금">
-        <svg viewBox="0 0 24 24">
-          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-          <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
-        </svg>
-      </button>
+      <button id="btn-save" type="button" class="admin-text-btn primary">저장</button>
+      <button id="btn-delete" type="button" class="admin-text-btn danger">삭제</button>
+      <button id="btn-logout" type="button" class="admin-text-btn muted">잠금</button>
     </div>
-  </section>
+  </div>
 
   <!-- =========================================================
-       에디토리얼 노트북 메인 영역
+       에디토리얼 노트북 메인
        ========================================================= -->
   <main id="notebook" class="notebook">
     <section class="date-header">
-      <h1 id="date-day" class="date-day">01</h1>
+      <div id="date-day" class="date-day">01</div>
       <div class="date-meta">
-        <span id="date-ym" class="date-ym">2026. 01</span>
-        <span id="date-weekday" class="date-weekday">목요일</span>
+        <div id="date-ym" class="date-ym">2026년 01월</div>
+        <div id="date-weekday" class="date-weekday">목요일</div>
       </div>
     </section>
 
     <section class="notebook-body">
-      <!-- 방문자용 읽기 영역 -->
+      <!-- 방문자 읽기 영역 -->
+      <div id="entry-title-view" class="entry-title-view hidden"></div>
       <div id="entry-viewer" class="ruled-surface"></div>
-      <!-- 관리자용 인라인 작성 영역 -->
+
+      <!-- 글 없는 날의 골든 리트리버 수호견 (./retriever.png + 폴백 SVG) -->
+      <div id="empty-guardian" class="empty-guardian hidden">
+        <button id="guardian-dog-btn" type="button" class="guardian-dog-btn" aria-label="골든 리트리버 쓰다듬기">
+          <span id="guardian-toast" class="micro-toast" aria-live="polite"></span>
+          <img
+            id="guardian-img"
+            src="./retriever.png"
+            alt="골든 리트리버 일러스트"
+            class="retriever-img guardian-img"
+            onerror="this.classList.add('hidden'); document.getElementById('guardian-fallback').classList.remove('hidden');"
+          />
+          <svg
+            id="guardian-fallback"
+            class="guardian-fallback-svg hidden"
+            viewBox="0 0 64 64"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="20" cy="24" r="4"></circle>
+            <circle cx="28.5" cy="17" r="4"></circle>
+            <circle cx="38.5" cy="18.5" r="4"></circle>
+            <circle cx="45" cy="26.5" r="4"></circle>
+            <path d="M21 41 C21 33 26.5 28 32.5 28 C38.5 28 44 33.5 44 41 C44 46.5 39.5 49 35.5 48 C33.5 47.4 31.5 47.4 29.5 48 C25.5 49 21 46.5 21 41 Z"></path>
+          </svg>
+          <p id="guardian-caption" class="guardian-caption"></p>
+        </button>
+      </div>
+
+      <!-- 관리자 편집 영역 -->
+      <input
+        id="entry-title-input"
+        type="text"
+        class="entry-title-input hidden"
+        placeholder="제목 (선택)"
+        aria-label="제목 입력"
+      />
       <textarea
         id="entry-editor"
         class="ruled-surface hidden"
         spellcheck="false"
+        placeholder="오늘의 문장을 남겨보세요."
         aria-label="오늘의 기록 입력"
       ></textarea>
     </section>
   </main>
 
   <!-- =========================================================
-       하단 미니멀 자물쇠 (관리자 진입)
+       하단 미니멀 푸터: 발바닥 이스터에그 & 관리자 자물쇠
        ========================================================= -->
   <footer class="bottom-bar">
-    <button id="btn-lock" type="button" class="icon-btn lock-btn" title="관리자" aria-label="관리자">
+    <button id="btn-paw" type="button" class="icon-btn paw-btn" title="강아지 불러오기" aria-label="강아지 불러오기">
       <svg viewBox="0 0 24 24">
+        <circle cx="7.5" cy="9.5" r="1.5"></circle>
+        <circle cx="11" cy="7" r="1.5"></circle>
+        <circle cx="15" cy="8" r="1.5"></circle>
+        <circle cx="17.5" cy="11.5" r="1.5"></circle>
+        <path d="M8.5 15.5 C8.5 13 10.2 11.5 12.2 11.5 C14.2 11.5 16 13.2 16 15.5 C16 17.2 14.6 18 13.4 17.7 C12.6 17.5 11.8 17.5 11 17.7 C9.7 18 8.5 17.2 8.5 15.5 Z"></path>
+      </svg>
+    </button>
+    <button id="btn-lock" type="button" class="icon-btn lock-btn" title="관리자" aria-label="관리자">
+      <svg id="icon-locked" viewBox="0 0 24 24">
         <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
         <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+      </svg>
+      <svg id="icon-unlocked" class="hidden" viewBox="0 0 24 24">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
       </svg>
     </button>
   </footer>
 
   <!-- =========================================================
-       모달 1: 글 목록 & 달력 아카이브 (기본 탭: 글 목록)
+       하단 빼꼼 골든 리트리버 이스터에그 (./retriever.png + 폴백 SVG)
+       ========================================================= -->
+  <aside id="peeking-dog-wrap" class="peeking-dog-wrap" aria-live="polite" aria-hidden="true">
+    <div class="peek-bubble">
+      <span id="peek-text">혹시 오늘 글 쓰러 오셨나요?</span>
+      <button id="close-peek" type="button" class="peek-close" aria-label="닫기">&times;</button>
+    </div>
+    <button id="peek-dog-btn" type="button" class="peek-dog-btn" aria-label="빼꼼 골든 리트리버 쓰다듬기">
+      <img
+        id="peek-img"
+        src="./retriever.png"
+        alt="골든 리트리버 일러스트"
+        class="retriever-img peek-img"
+        onerror="this.classList.add('hidden'); document.getElementById('peek-fallback').classList.remove('hidden');"
+      />
+      <svg
+        id="peek-fallback"
+        class="peek-fallback-svg hidden"
+        viewBox="0 0 64 64"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="20" cy="24" r="4"></circle>
+        <circle cx="28.5" cy="17" r="4"></circle>
+        <circle cx="38.5" cy="18.5" r="4"></circle>
+        <circle cx="45" cy="26.5" r="4"></circle>
+        <path d="M21 41 C21 33 26.5 28 32.5 28 C38.5 28 44 33.5 44 41 C44 46.5 39.5 49 35.5 48 C33.5 47.4 31.5 47.4 29.5 48 C25.5 49 21 46.5 21 41 Z"></path>
+      </svg>
+    </button>
+  </aside>
+
+  <!-- =========================================================
+       모달 1: 글 목록 & 달력 아카이브
        ========================================================= -->
   <div id="modal-archive" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="글 목록 및 달력">
     <div class="modal-card">
@@ -880,13 +1178,11 @@
         </button>
       </div>
 
-      <!-- 탭 1: 글 목록 (기본) -->
       <div id="archive-list-view">
         <div id="archive-count" class="list-meta">기록 0편</div>
         <div id="archive-list" class="archive-list"></div>
       </div>
 
-      <!-- 탭 2: 달력 -->
       <div id="archive-cal-view" class="hidden">
         <div class="cal-nav">
           <button id="cal-prev" type="button" class="icon-btn" aria-label="이전 달">
@@ -906,7 +1202,7 @@
   </div>
 
   <!-- =========================================================
-       모달 2: 관리자 GitHub 토큰 인증 (코드 내 비밀값 0건)
+       모달 2: 관리자 GitHub 토큰 인증
        ========================================================= -->
   <div id="modal-auth" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="관리자 인증">
     <div class="modal-card">
@@ -921,88 +1217,104 @@
       </div>
 
       <form id="auth-form" class="form-stack" autocomplete="off">
-        <input
-          id="input-token"
-          type="password"
-          class="field-input"
-          placeholder="GitHub Fine-grained Token (github_pat_...)"
-          autocomplete="off"
-          required
-        />
+        <div>
+          <label for="input-repo" class="field-label">GitHub 저장소 (owner/repo)</label>
+          <input
+            id="input-repo"
+            type="text"
+            class="field-input"
+            value="edenhyun-dev/my-daily-calendar"
+            placeholder="edenhyun-dev/my-daily-calendar"
+            required
+          />
+        </div>
+
+        <div>
+          <label for="input-token" class="field-label">Personal Access Token</label>
+          <input
+            id="input-token"
+            type="password"
+            class="field-input"
+            placeholder="github_pat_..."
+            autocomplete="off"
+            required
+          />
+        </div>
 
         <label class="checkbox-row">
           <input id="input-remember" type="checkbox" />
           <span>이 기기에 토큰 기억하기</span>
         </label>
 
-        <button id="toggle-repo-fields" type="button" class="repo-toggle">저장소 설정 보기</button>
-
-        <div id="repo-fields" class="repo-fields hidden">
-          <input id="input-owner" type="text" class="field-input" placeholder="GitHub 아이디" />
-          <input id="input-repo" type="text" class="field-input" placeholder="저장소 이름" />
-        </div>
-
         <p id="auth-error" class="form-error hidden"></p>
 
         <button id="btn-auth-submit" type="submit" class="primary-btn">잠금 해제</button>
-        <button id="btn-local-preview" type="button" class="subtle-btn hidden">로컬 미리보기</button>
       </form>
     </div>
   </div>
 
-  <!-- =========================================================
-       모달 3: 현재 날 글 삭제 확인 (confirm() 미사용)
-       ========================================================= -->
-  <div id="modal-delete" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="삭제 확인">
-    <div class="modal-card">
-      <div class="modal-head">
-        <span class="modal-title">기록 삭제</span>
-        <button id="close-delete" type="button" class="icon-btn" aria-label="닫기">
-          <svg viewBox="0 0 24 24">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-      <div class="form-stack">
-        <p id="delete-desc" class="confirm-desc">이 날짜의 기록을 삭제할까요?</p>
-        <div class="confirm-actions">
-          <button id="cancel-delete" type="button" class="subtle-btn">취소</button>
-          <button id="confirm-delete" type="button" class="danger-btn">삭제</button>
-        </div>
-      </div>
-    </div>
-  </div>
+  <!-- 하단 상태 토스트 -->
+  <div id="toast-bar" class="toast-bar" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
       "use strict";
 
       /* =========================================================
-         1. 상수 및 로컬 시간대 기반 날짜 유틸리티
-            (toISOString 미사용 — KST 등 로컬 시간대 100% 정확)
+         1. 상수 및 유틸리티
          ========================================================= */
+      const DEFAULT_REPO_FULL = "edenhyun-dev/my-daily-calendar";
+      const DATA_FILE = "posts.json";
+
       const WEEKDAYS_FULL = ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"];
       const WEEKDAYS_SHORT = ["일", "월", "화", "수", "목", "금", "토"];
 
       const THEME_META_COLORS = {
-        ivory: "#FBF9F5",
+        ivory: "#F7F4EB",
         white: "#FFFFFF",
-        stone: "#F2F1EE",
-        ink: "#181818"
+        sepia: "#EFE6D5",
+        dark: "#181818"
       };
 
-      /* 이전 버전 테마명 하위 호환 매핑 */
       const LEGACY_THEME_MAP = {
         cream: "ivory",
-        linen: "stone",
-        charcoal: "ink",
+        gray: "sepia",
+        stone: "sepia",
+        linen: "sepia",
+        ink: "dark",
+        charcoal: "dark",
         sage: "white"
       };
 
       const STORAGE_KEY_TOKEN = "daily_calendar_gh_pat";
       const STORAGE_KEY_REPO = "daily_calendar_gh_repo";
 
+      const GUARDIAN_CAPTIONS = [
+        "오늘은 주인이 아무 말도 안 남기고 도망갔습니다.",
+        "기록이 비어 있어 대신 자리를 지키는 중입니다.",
+        "아직 쓰지 않은 페이지. 꼬리만 흔들고 있습니다.",
+        "오늘의 문장은 산책 나갔습니다.",
+        "아무것도 쓰지 않는 것도 일종의 여백이죠. 아마도요."
+      ];
+
+      const PEEK_CAPTIONS = [
+        "혹시 오늘 글 쓰러 오셨나요?",
+        "들켰네.",
+        "여백이 좋네요. 간식은 없나요?",
+        "조용히 구경하는 중입니다."
+      ];
+
+      const PET_TOASTS = ["멍.", "꼬리 흔드는 중", "간식?", "쓰다듬기 완료"];
+
+      function hashString(str) {
+        let h = 0;
+        for (let i = 0; i < str.length; i++) {
+          h = (h * 31 + str.charCodeAt(i)) >>> 0;
+        }
+        return h;
+      }
+
+      /* 로컬 시간대 기준 오늘 날짜 (UTC 오차 방지) */
       function getLocalToday() {
         const now = new Date();
         return new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -1024,7 +1336,6 @@
         return new Date(date.getFullYear(), date.getMonth(), date.getDate() + delta);
       }
 
-      /* UTF-8 문자열 <-> Base64 안전 변환 (한글 깨짐 방지) */
       function utf8ToBase64(str) {
         const bytes = new TextEncoder().encode(str);
         let binary = "";
@@ -1044,45 +1355,40 @@
         return new TextDecoder().decode(bytes);
       }
 
-      /* GitHub Pages 호스트에서 owner / repo 자동 감지 */
-      function detectGitHubRepo() {
+      function detectRepoFull() {
         const host = window.location.hostname || "";
         const pathname = window.location.pathname || "/";
         if (host.endsWith(".github.io")) {
           const owner = host.slice(0, -".github.io".length);
-          const segments = pathname.split("/").filter(Boolean);
-          const repo = segments.length > 0 ? segments[0] : `${owner}.github.io`;
-          return { isGitHubPages: true, owner, repo };
+          const segs = pathname.split("/").filter(Boolean);
+          const repo = segs.length > 0 ? segs[0] : `${owner}.github.io`;
+          return `${owner}/${repo}`;
         }
-        return { isGitHubPages: false, owner: "", repo: "" };
+        return DEFAULT_REPO_FULL;
       }
 
       /* =========================================================
-         2. 애플리케이션 상태
+         2. 상태 및 DOM 참조
          ========================================================= */
-      const detected = detectGitHubRepo();
       const initialToday = getLocalToday();
 
       const state = {
         lastKnownTodayKey: formatDateKey(initialToday),
         currentDate: initialToday,
         archiveViewDate: new Date(initialToday.getFullYear(), initialToday.getMonth(), 1),
-        archiveTab: "list",   // 기본 탭: 글 목록
+        archiveTab: "list",
         theme: "ivory",
-        posts: {},            // { "YYYY-MM-DD": "본문 문자열" }
+        posts: {},
         isAdmin: false,
-        isLocalPreview: false,
-        isDirty: false,
         isSaving: false,
-        token: null,          // 메모리 전용 토큰
-        owner: detected.owner,
-        repo: detected.repo,
-        fileSha: null
+        token: null,
+        repoFull: detectRepoFull(),
+        fileSha: null,
+        guardianCaptionIdx: 0,
+        peekCaptionIdx: 0,
+        isPeeking: false
       };
 
-      /* =========================================================
-         3. DOM 참조
-         ========================================================= */
       const el = {
         metaThemeColor: document.getElementById("meta-theme-color"),
         btnPrev: document.getElementById("btn-prev"),
@@ -1092,9 +1398,7 @@
 
         adminBar: document.getElementById("admin-bar"),
         themeDots: document.getElementById("theme-dots"),
-        statusDot: document.getElementById("status-dot"),
-        statusText: document.getElementById("status-text"),
-        btnPublish: document.getElementById("btn-publish"),
+        btnSave: document.getElementById("btn-save"),
         btnDelete: document.getElementById("btn-delete"),
         btnLogout: document.getElementById("btn-logout"),
 
@@ -1102,10 +1406,25 @@
         dateDay: document.getElementById("date-day"),
         dateYm: document.getElementById("date-ym"),
         dateWeekday: document.getElementById("date-weekday"),
+        entryTitleView: document.getElementById("entry-title-view"),
         entryViewer: document.getElementById("entry-viewer"),
+        entryTitleInput: document.getElementById("entry-title-input"),
         entryEditor: document.getElementById("entry-editor"),
 
+        emptyGuardian: document.getElementById("empty-guardian"),
+        guardianDogBtn: document.getElementById("guardian-dog-btn"),
+        guardianCaption: document.getElementById("guardian-caption"),
+        guardianToast: document.getElementById("guardian-toast"),
+
+        btnPaw: document.getElementById("btn-paw"),
         btnLock: document.getElementById("btn-lock"),
+        iconLocked: document.getElementById("icon-locked"),
+        iconUnlocked: document.getElementById("icon-unlocked"),
+
+        peekingDogWrap: document.getElementById("peeking-dog-wrap"),
+        peekText: document.getElementById("peek-text"),
+        closePeek: document.getElementById("close-peek"),
+        peekDogBtn: document.getElementById("peek-dog-btn"),
 
         modalArchive: document.getElementById("modal-archive"),
         closeArchive: document.getElementById("close-archive"),
@@ -1123,29 +1442,31 @@
         modalAuth: document.getElementById("modal-auth"),
         closeAuth: document.getElementById("close-auth"),
         authForm: document.getElementById("auth-form"),
+        inputRepo: document.getElementById("input-repo"),
         inputToken: document.getElementById("input-token"),
         inputRemember: document.getElementById("input-remember"),
-        toggleRepoFields: document.getElementById("toggle-repo-fields"),
-        repoFields: document.getElementById("repo-fields"),
-        inputOwner: document.getElementById("input-owner"),
-        inputRepo: document.getElementById("input-repo"),
         authError: document.getElementById("auth-error"),
         btnAuthSubmit: document.getElementById("btn-auth-submit"),
-        btnLocalPreview: document.getElementById("btn-local-preview"),
 
-        modalDelete: document.getElementById("modal-delete"),
-        closeDelete: document.getElementById("close-delete"),
-        deleteDesc: document.getElementById("delete-desc"),
-        cancelDelete: document.getElementById("cancel-delete"),
-        confirmDelete: document.getElementById("confirm-delete")
+        toastBar: document.getElementById("toast-bar")
       };
 
       /* =========================================================
-         4. UI 헬퍼 및 테마 동기화
+         3. UI 헬퍼 & 테마
          ========================================================= */
-      function resolveTheme(rawTheme) {
-        if (THEME_META_COLORS[rawTheme]) return rawTheme;
-        if (LEGACY_THEME_MAP[rawTheme]) return LEGACY_THEME_MAP[rawTheme];
+      let toastTimer = null;
+      function showToast(msg) {
+        el.toastBar.textContent = msg;
+        el.toastBar.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.toastBar.classList.remove("show");
+        }, 2200);
+      }
+
+      function resolveTheme(raw) {
+        if (THEME_META_COLORS[raw]) return raw;
+        if (LEGACY_THEME_MAP[raw]) return LEGACY_THEME_MAP[raw];
         return "ivory";
       }
 
@@ -1161,24 +1482,10 @@
         });
       }
 
-      function setStatus(type, text) {
-        el.statusDot.className = "status-dot" + (type ? ` ${type}` : "");
-        el.statusText.textContent = text || "";
-      }
-
       function autoResizeEditor() {
         el.entryEditor.style.height = "auto";
         const minH = window.innerWidth >= 640 ? 400 : 360;
-        const nextH = Math.max(minH, el.entryEditor.scrollHeight);
-        el.entryEditor.style.height = `${nextH}px`;
-      }
-
-      function isAnyModalOpen() {
-        return (
-          !el.modalArchive.classList.contains("hidden") ||
-          !el.modalAuth.classList.contains("hidden") ||
-          !el.modalDelete.classList.contains("hidden")
-        );
+        el.entryEditor.style.height = `${Math.max(minH, el.entryEditor.scrollHeight)}px`;
       }
 
       function openModal(modal) {
@@ -1189,15 +1496,32 @@
         modal.classList.add("hidden");
       }
 
+      function isAnyModalOpen() {
+        return (
+          !el.modalArchive.classList.contains("hidden") ||
+          !el.modalAuth.classList.contains("hidden")
+        );
+      }
+
+      function hasEntryContent(entry) {
+        if (!entry) return false;
+        return Boolean((entry.title && entry.title.trim()) || (entry.body && entry.body.trim()));
+      }
+
       /* =========================================================
-         5. 자정 경과 시 자동 오늘 날짜 이동
+         4. 자정 경과 자동 갱신 & 노트북 렌더링
          ========================================================= */
+      function updateTodayButton() {
+        const isToday = formatDateKey(state.currentDate) === formatDateKey(getLocalToday());
+        el.btnToday.classList.toggle("hidden", isToday);
+      }
+
       function checkMidnightRollover() {
         const nowToday = getLocalToday();
-        const newTodayKey = formatDateKey(nowToday);
-        if (newTodayKey !== state.lastKnownTodayKey) {
+        const newKey = formatDateKey(nowToday);
+        if (newKey !== state.lastKnownTodayKey) {
           const wasViewingOldToday = formatDateKey(state.currentDate) === state.lastKnownTodayKey;
-          state.lastKnownTodayKey = newTodayKey;
+          state.lastKnownTodayKey = newKey;
           if (wasViewingOldToday) {
             state.currentDate = nowToday;
             renderNotebook("fade");
@@ -1207,38 +1531,55 @@
         }
       }
 
-      function updateTodayButton() {
-        const isToday = formatDateKey(state.currentDate) === formatDateKey(getLocalToday());
-        el.btnToday.classList.toggle("hidden", isToday);
-      }
-
-      /* =========================================================
-         6. 노트북 렌더링
-         ========================================================= */
       function renderNotebook(anim) {
         const update = () => {
           const d = state.currentDate;
           const key = formatDateKey(d);
           const isSunday = d.getDay() === 0;
-          const text = state.posts[key] || "";
+          const entry = state.posts[key] || { title: "", body: "" };
+          const hasContent = hasEntryContent(entry);
 
           el.dateDay.textContent = String(d.getDate()).padStart(2, "0");
           el.dateDay.classList.toggle("sunday", isSunday);
-          el.dateYm.textContent = `${d.getFullYear()}. ${String(d.getMonth() + 1).padStart(2, "0")}`;
+          el.dateYm.textContent = `${d.getFullYear()}년 ${d.getMonth() + 1}월`;
           el.dateWeekday.textContent = WEEKDAYS_FULL[d.getDay()];
           el.dateWeekday.classList.toggle("sunday", isSunday);
 
           updateTodayButton();
 
           if (state.isAdmin) {
+            el.entryTitleView.classList.add("hidden");
             el.entryViewer.classList.add("hidden");
+            el.emptyGuardian.classList.add("hidden");
+
+            el.entryTitleInput.classList.remove("hidden");
             el.entryEditor.classList.remove("hidden");
-            el.entryEditor.value = text;
+            el.entryTitleInput.value = entry.title || "";
+            el.entryEditor.value = entry.body || "";
+            el.btnDelete.classList.toggle("hidden", !hasContent);
             autoResizeEditor();
           } else {
+            el.entryTitleInput.classList.add("hidden");
             el.entryEditor.classList.add("hidden");
             el.entryViewer.classList.remove("hidden");
-            el.entryViewer.textContent = text;
+
+            if (entry.title && entry.title.trim()) {
+              el.entryTitleView.textContent = entry.title.trim();
+              el.entryTitleView.classList.remove("hidden");
+            } else {
+              el.entryTitleView.textContent = "";
+              el.entryTitleView.classList.add("hidden");
+            }
+
+            el.entryViewer.textContent = entry.body || "";
+
+            if (!hasContent) {
+              state.guardianCaptionIdx = hashString(key) % GUARDIAN_CAPTIONS.length;
+              el.guardianCaption.textContent = GUARDIAN_CAPTIONS[state.guardianCaptionIdx];
+              el.emptyGuardian.classList.remove("hidden");
+            } else {
+              el.emptyGuardian.classList.add("hidden");
+            }
           }
         };
 
@@ -1248,36 +1589,29 @@
           setTimeout(() => {
             update();
             el.notebook.classList.remove(cls);
-          }, 150);
+          }, 140);
         } else {
           update();
         }
       }
 
       function syncAdminUI() {
+        el.adminBar.classList.toggle("hidden", !state.isAdmin);
+        el.btnLock.classList.toggle("active", state.isAdmin);
+        el.iconLocked.classList.toggle("hidden", state.isAdmin);
+        el.iconUnlocked.classList.toggle("hidden", !state.isAdmin);
+        renderNotebook(null);
         if (state.isAdmin) {
-          el.adminBar.classList.remove("hidden");
-          el.btnLock.classList.add("hidden");
-          renderNotebook(null);
           el.entryEditor.focus();
-          const len = el.entryEditor.value.length;
-          el.entryEditor.setSelectionRange(len, len);
-        } else {
-          el.adminBar.classList.add("hidden");
-          el.btnLock.classList.remove("hidden");
-          setStatus("", "");
-          renderNotebook(null);
         }
       }
 
       /* =========================================================
-         7. 방문자용 데이터 로드 (오직 'self'의 ./posts.json만 요청)
+         5. 데이터 정규화 및 로드 (객체/문자열 포맷 모두 호환)
          ========================================================= */
       function normalizePostsData(raw) {
         if (!raw || typeof raw !== "object") return;
-        if (raw.theme) {
-          applyTheme(raw.theme);
-        }
+        if (raw.theme) applyTheme(raw.theme);
         const source =
           (raw.posts && typeof raw.posts === "object" && raw.posts) ||
           (raw.entries && typeof raw.entries === "object" && raw.entries) ||
@@ -1285,12 +1619,26 @@
 
         const cleaned = {};
         Object.keys(source).forEach((k) => {
-          if (/^\d{4}-\d{2}-\d{2}$/.test(k)) {
-            const val = source[k];
-            if (typeof val === "string" && val.trim() !== "") {
-              cleaned[k] = val;
-            } else if (val && typeof val === "object" && typeof val.content === "string" && val.content.trim() !== "") {
-              cleaned[k] = val.content;
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
+          const val = source[k];
+          if (typeof val === "string") {
+            if (val.trim() !== "") {
+              cleaned[k] = { title: "", body: val, updatedAt: "" };
+            }
+          } else if (val && typeof val === "object") {
+            const title = typeof val.title === "string" ? val.title : "";
+            const body =
+              typeof val.body === "string"
+                ? val.body
+                : typeof val.content === "string"
+                  ? val.content
+                  : "";
+            if (title.trim() !== "" || body.trim() !== "") {
+              cleaned[k] = {
+                title,
+                body,
+                updatedAt: typeof val.updatedAt === "string" ? val.updatedAt : ""
+              };
             }
           }
         });
@@ -1299,7 +1647,7 @@
 
       async function loadPublicPosts() {
         try {
-          const res = await fetch(`./posts.json?v=${Date.now()}`, {
+          const res = await fetch(`./${DATA_FILE}?v=${Date.now()}`, {
             cache: "no-store",
             referrerPolicy: "no-referrer"
           });
@@ -1308,12 +1656,12 @@
           normalizePostsData(data);
           renderNotebook(null);
         } catch (_) {
-          // posts.json이 아직 없거나 로컬 파일로 연 경우 빈 일력 유지
+          // posts.json이 아직 없거나 로컬 미리보기 환경인 경우 조용히 시작
         }
       }
 
       /* =========================================================
-         8. 관리자 전용 GitHub API 통신
+         6. GitHub Contents API 연동 (관리자 전용)
          ========================================================= */
       function ghHeaders(token) {
         return {
@@ -1323,63 +1671,76 @@
         };
       }
 
-      async function verifyAndLoadFromGitHub(token, owner, repo) {
-        const repoRes = await fetch(
-          `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`,
-          { headers: ghHeaders(token), referrerPolicy: "no-referrer" }
-        );
+      function buildRepoApiBase(repoFull) {
+        const parts = repoFull.split("/").map((s) => s.trim()).filter(Boolean);
+        if (parts.length !== 2) throw new Error("저장소 형식은 '아이디/저장소명'이어야 합니다.");
+        return `https://api.github.com/repos/${encodeURIComponent(parts[0])}/${encodeURIComponent(parts[1])}`;
+      }
 
+      async function verifyAndLoadFromGitHub(token, repoFull) {
+        const base = buildRepoApiBase(repoFull);
+        const repoRes = await fetch(base, {
+          headers: ghHeaders(token),
+          referrerPolicy: "no-referrer"
+        });
         if (repoRes.status === 401) throw new Error("토큰이 올바르지 않거나 만료되었습니다.");
-        if (repoRes.status === 404) throw new Error("저장소를 찾을 수 없습니다. 아이디와 저장소 이름을 확인해 주세요.");
+        if (repoRes.status === 404) throw new Error("저장소를 찾을 수 없습니다.");
         if (!repoRes.ok) throw new Error(`인증 실패 (HTTP ${repoRes.status})`);
 
-        const fileRes = await fetch(
-          `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/posts.json?v=${Date.now()}`,
-          { headers: ghHeaders(token), cache: "no-store", referrerPolicy: "no-referrer" }
-        );
+        const fileRes = await fetch(`${base}/contents/${DATA_FILE}?v=${Date.now()}`, {
+          headers: ghHeaders(token),
+          cache: "no-store",
+          referrerPolicy: "no-referrer"
+        });
 
         if (fileRes.ok) {
           const fileJson = await fileRes.json();
           state.fileSha = fileJson.sha || null;
           if (fileJson.content) {
-            const decoded = base64ToUtf8(fileJson.content);
-            normalizePostsData(JSON.parse(decoded));
+            normalizePostsData(JSON.parse(base64ToUtf8(fileJson.content)));
           }
         } else if (fileRes.status === 404) {
           state.fileSha = null;
         } else {
-          throw new Error("posts.json을 불러오지 못했습니다. 토큰의 Contents 권한을 확인해 주세요.");
+          throw new Error("posts.json을 불러오지 못했습니다. Contents 권한을 확인해 주세요.");
         }
       }
 
-      async function publishToGitHub(customMsg) {
-        if (!state.isAdmin || state.isSaving) return;
-
-        if (state.isLocalPreview) {
-          state.isDirty = false;
-          setStatus("saved", "미리보기 저장됨");
-          return;
-        }
+      async function saveToGitHub(commitMsg, successToast) {
+        if (!state.isAdmin || !state.token || state.isSaving) return;
 
         state.isSaving = true;
-        setStatus("saving", "저장 중...");
+        el.btnSave.disabled = true;
+        el.btnSave.textContent = "저장 중...";
+        showToast("저장 중...");
 
-        const payloadObj = {
-          theme: state.theme,
-          posts: state.posts
-        };
-        const contentB64 = utf8ToBase64(JSON.stringify(payloadObj, null, 2));
-
-        const body = {
-          message: customMsg || `Update daily entry (${formatDateKey(state.currentDate)})`,
-          content: contentB64
-        };
-        if (state.fileSha) {
-          body.sha = state.fileSha;
-        }
+        const url = `${buildRepoApiBase(state.repoFull)}/contents/${DATA_FILE}`;
 
         try {
-          const url = `https://api.github.com/repos/${encodeURIComponent(state.owner)}/${encodeURIComponent(state.repo)}/contents/posts.json`;
+          // 409 충돌 방지를 위해 PUT 직전 최신 sha 조회
+          const latestRes = await fetch(`${url}?v=${Date.now()}`, {
+            headers: ghHeaders(state.token),
+            cache: "no-store",
+            referrerPolicy: "no-referrer"
+          });
+          if (latestRes.ok) {
+            const latestJson = await latestRes.json();
+            state.fileSha = latestJson.sha || state.fileSha;
+          } else if (latestRes.status === 404) {
+            state.fileSha = null;
+          }
+
+          const payload = {
+            theme: state.theme,
+            posts: state.posts
+          };
+
+          const body = {
+            message: commitMsg || `Update daily entry (${formatDateKey(state.currentDate)})`,
+            content: utf8ToBase64(JSON.stringify(payload, null, 2))
+          };
+          if (state.fileSha) body.sha = state.fileSha;
+
           const res = await fetch(url, {
             method: "PUT",
             headers: {
@@ -1390,60 +1751,30 @@
             referrerPolicy: "no-referrer"
           });
 
-          if (res.status === 403 || res.status === 401) {
-            setStatus("error", "쓰기 권한(Contents: Read and write)이 없습니다.");
-            return;
-          }
-
-          if (res.status === 409) {
-            const latestRes = await fetch(`${url}?v=${Date.now()}`, {
-              headers: ghHeaders(state.token),
-              cache: "no-store",
-              referrerPolicy: "no-referrer"
-            });
-            if (latestRes.ok) {
-              const latestJson = await latestRes.json();
-              state.fileSha = latestJson.sha;
-              body.sha = state.fileSha;
-              const retryRes = await fetch(url, {
-                method: "PUT",
-                headers: {
-                  ...ghHeaders(state.token),
-                  "Content-Type": "application/json"
-                },
-                body: JSON.stringify(body),
-                referrerPolicy: "no-referrer"
-              });
-              if (retryRes.ok) {
-                const retryJson = await retryRes.json();
-                state.fileSha = retryJson.content?.sha || state.fileSha;
-                state.isDirty = false;
-                setStatus("saved", "저장됨");
-                return;
-              }
-            }
-            setStatus("error", "충돌이 발생했습니다. 다시 시도해 주세요.");
+          if (res.status === 401 || res.status === 403) {
+            showToast("쓰기 권한(Contents: Read and write)이 필요합니다.");
             return;
           }
 
           if (!res.ok) {
-            setStatus("error", `저장 실패 (HTTP ${res.status})`);
+            showToast(`저장 실패 (HTTP ${res.status})`);
             return;
           }
 
           const result = await res.json();
           state.fileSha = result.content?.sha || state.fileSha;
-          state.isDirty = false;
-          setStatus("saved", "저장됨");
+          showToast(successToast || "저장됨");
         } catch (_) {
-          setStatus("error", "네트워크 오류");
+          showToast("네트워크 오류가 발생했습니다.");
         } finally {
           state.isSaving = false;
+          el.btnSave.disabled = false;
+          el.btnSave.textContent = "저장";
         }
       }
 
       /* =========================================================
-         9. 글 목록 & 달력 아카이브 렌더링
+         7. 글 목록 & 달력 아카이브
          ========================================================= */
       function renderArchive() {
         const isList = state.archiveTab === "list";
@@ -1464,7 +1795,7 @@
 
       function renderArchiveList() {
         const keys = Object.keys(state.posts)
-          .filter((k) => state.posts[k] && state.posts[k].trim() !== "")
+          .filter((k) => hasEntryContent(state.posts[k]))
           .sort((a, b) => (a < b ? 1 : -1));
 
         const currentKey = formatDateKey(state.currentDate);
@@ -1481,6 +1812,7 @@
 
         keys.forEach((key) => {
           const d = parseDateKey(key);
+          const entry = state.posts[key];
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "archive-item";
@@ -1489,13 +1821,21 @@
           const dateEl = document.createElement("div");
           dateEl.className = "archive-item-date";
           dateEl.textContent = `${key.replace(/-/g, ". ")} · ${WEEKDAYS_SHORT[d.getDay()]}`;
-
-          const previewEl = document.createElement("div");
-          previewEl.className = "archive-item-preview";
-          previewEl.textContent = state.posts[key].trim();
-
           btn.appendChild(dateEl);
-          btn.appendChild(previewEl);
+
+          if (entry.title && entry.title.trim()) {
+            const titleEl = document.createElement("div");
+            titleEl.className = "archive-item-title";
+            titleEl.textContent = entry.title.trim();
+            btn.appendChild(titleEl);
+          }
+
+          if (entry.body && entry.body.trim()) {
+            const previewEl = document.createElement("div");
+            previewEl.className = "archive-item-preview";
+            previewEl.textContent = entry.body.trim();
+            btn.appendChild(previewEl);
+          }
 
           btn.addEventListener("click", () => {
             state.currentDate = d;
@@ -1530,7 +1870,7 @@
           btn.className = "cal-cell";
           if (key === todayKey) btn.classList.add("today");
           if (key === selectedKey) btn.classList.add("selected");
-          if (state.posts[key]) btn.classList.add("has-entry");
+          if (hasEntryContent(state.posts[key])) btn.classList.add("has-entry");
 
           const num = document.createElement("span");
           num.textContent = String(day);
@@ -1549,7 +1889,7 @@
       }
 
       /* =========================================================
-         10. 이벤트 바인딩
+         8. 이벤트 바인딩
          ========================================================= */
       function goPrev() {
         state.currentDate = addDays(state.currentDate, -1);
@@ -1568,7 +1908,7 @@
         renderNotebook("fade");
       });
 
-      /* 글 목록 & 달력 아카이브 모달 (열 때 항상 기본 탭 '글 목록') */
+      /* 아카이브 모달 */
       el.btnArchive.addEventListener("click", () => {
         state.archiveTab = "list";
         state.archiveViewDate = new Date(state.currentDate.getFullYear(), state.currentDate.getMonth(), 1);
@@ -1593,39 +1933,29 @@
         renderArchiveCalendar();
       });
 
-      /* 관리자 인증 모달 열기 (일반 방문자는 이 버튼을 누르지 않으므로 localStorage 접근 0건) */
+      /* 관리자 자물쇠 버튼 */
       el.btnLock.addEventListener("click", () => {
+        if (state.isAdmin) {
+          showToast("관리자 모드가 활성화되어 있습니다.");
+          return;
+        }
         el.authError.classList.add("hidden");
         el.authError.textContent = "";
-        el.inputOwner.value = state.owner;
-        el.inputRepo.value = state.repo;
-
-        if (!detected.isGitHubPages) {
-          el.repoFields.classList.remove("hidden");
-          el.btnLocalPreview.classList.remove("hidden");
-        } else {
-          el.repoFields.classList.add("hidden");
-          el.btnLocalPreview.classList.add("hidden");
-        }
+        el.inputRepo.value = state.repoFull;
+        el.inputRemember.checked = false;
 
         try {
-          const savedToken = localStorage.getItem(STORAGE_KEY_TOKEN);
+          const savedLocal = localStorage.getItem(STORAGE_KEY_TOKEN);
           const savedRepo = localStorage.getItem(STORAGE_KEY_REPO);
-          if (savedToken) {
-            el.inputToken.value = savedToken;
+          if (savedRepo) el.inputRepo.value = savedRepo;
+          if (savedLocal) {
+            el.inputToken.value = savedLocal;
             el.inputRemember.checked = true;
           } else {
             el.inputToken.value = "";
-            el.inputRemember.checked = false;
-          }
-          if (!detected.isGitHubPages && savedRepo) {
-            const parsed = JSON.parse(savedRepo);
-            if (parsed.owner) el.inputOwner.value = parsed.owner;
-            if (parsed.repo) el.inputRepo.value = parsed.repo;
           }
         } catch (_) {
           el.inputToken.value = "";
-          el.inputRemember.checked = false;
         }
 
         openModal(el.modalAuth);
@@ -1633,51 +1963,36 @@
       });
 
       el.closeAuth.addEventListener("click", () => closeModal(el.modalAuth));
-      el.toggleRepoFields.addEventListener("click", () => {
-        el.repoFields.classList.toggle("hidden");
-      });
 
       el.authForm.addEventListener("submit", async (e) => {
         e.preventDefault();
+        const repoFull = el.inputRepo.value.trim() || DEFAULT_REPO_FULL;
         const token = el.inputToken.value.trim();
-        const owner = el.inputOwner.value.trim();
-        const repo = el.inputRepo.value.trim();
-
         if (!token) return;
-        if (!owner || !repo) {
-          el.repoFields.classList.remove("hidden");
-          el.authError.textContent = "GitHub 아이디와 저장소 이름을 입력해 주세요.";
-          el.authError.classList.remove("hidden");
-          return;
-        }
 
         el.btnAuthSubmit.disabled = true;
         el.btnAuthSubmit.textContent = "확인 중...";
         el.authError.classList.add("hidden");
 
         try {
-          await verifyAndLoadFromGitHub(token, owner, repo);
+          await verifyAndLoadFromGitHub(token, repoFull);
           state.token = token;
-          state.owner = owner;
-          state.repo = repo;
+          state.repoFull = repoFull;
           state.isAdmin = true;
-          state.isLocalPreview = false;
-          state.isDirty = false;
 
           try {
             if (el.inputRemember.checked) {
               localStorage.setItem(STORAGE_KEY_TOKEN, token);
-              localStorage.setItem(STORAGE_KEY_REPO, JSON.stringify({ owner, repo }));
+              localStorage.setItem(STORAGE_KEY_REPO, repoFull);
             } else {
               localStorage.removeItem(STORAGE_KEY_TOKEN);
-              localStorage.removeItem(STORAGE_KEY_REPO);
             }
           } catch (_) {}
 
           el.inputToken.value = "";
           closeModal(el.modalAuth);
           syncAdminUI();
-          setStatus("saved", "연결됨");
+          showToast("관리자 모드로 전환되었습니다");
         } catch (err) {
           el.authError.textContent = err.message || "인증에 실패했습니다.";
           el.authError.classList.remove("hidden");
@@ -1687,130 +2002,173 @@
         }
       });
 
-      el.btnLocalPreview.addEventListener("click", () => {
-        state.isAdmin = true;
-        state.isLocalPreview = true;
-        state.isDirty = false;
-        closeModal(el.modalAuth);
-        syncAdminUI();
-        setStatus("", "로컬 미리보기");
-      });
-
-      /* 인라인 노트 작성 */
-      el.entryEditor.addEventListener("input", () => {
+      /* 인라인 제목 & 본문 입력 */
+      function syncCurrentDraft() {
         if (!state.isAdmin) return;
         const key = formatDateKey(state.currentDate);
-        const val = el.entryEditor.value;
-        if (val.trim() === "") {
+        const title = el.entryTitleInput.value;
+        const body = el.entryEditor.value;
+
+        if (title.trim() === "" && body.trim() === "") {
           delete state.posts[key];
+          el.btnDelete.classList.add("hidden");
         } else {
-          state.posts[key] = val;
+          state.posts[key] = {
+            title,
+            body,
+            updatedAt: new Date().toISOString()
+          };
+          el.btnDelete.classList.remove("hidden");
         }
         autoResizeEditor();
-        state.isDirty = true;
-        setStatus("dirty", "변경사항 있음");
-      });
+      }
 
-      /* 테마 변경 시 즉시 적용 및 GitHub 자동 저장 */
+      el.entryTitleInput.addEventListener("input", syncCurrentDraft);
+      el.entryEditor.addEventListener("input", syncCurrentDraft);
+
+      /* 테마 선택 -> 즉시 적용 및 GitHub 자동 저장 */
       el.themeDots.addEventListener("click", (e) => {
         const dot = e.target.closest(".theme-dot");
         if (!dot || !state.isAdmin) return;
         applyTheme(dot.dataset.theme);
-        publishToGitHub(`Update theme (${state.theme})`);
+        saveToGitHub(`Update theme (${state.theme})`, "테마 저장됨");
       });
 
-      /* 저장 버튼 */
-      el.btnPublish.addEventListener("click", () => publishToGitHub());
+      el.btnSave.addEventListener("click", () => {
+        saveToGitHub(`Update daily entry (${formatDateKey(state.currentDate)})`, "저장됨");
+      });
 
-      /* 삭제 버튼 -> 커스텀 확인 모달 */
       el.btnDelete.addEventListener("click", () => {
-        if (!state.isAdmin) return;
-        const key = formatDateKey(state.currentDate);
-        if (!state.posts[key] && el.entryEditor.value.trim() === "") return;
-        el.deleteDesc.textContent = `${key.replace(/-/g, ". ")}의 기록을 삭제하고 저장할까요?`;
-        openModal(el.modalDelete);
-      });
-
-      el.closeDelete.addEventListener("click", () => closeModal(el.modalDelete));
-      el.cancelDelete.addEventListener("click", () => closeModal(el.modalDelete));
-      el.confirmDelete.addEventListener("click", () => {
+        if (!state.isAdmin || state.isSaving) return;
         const key = formatDateKey(state.currentDate);
         delete state.posts[key];
+        el.entryTitleInput.value = "";
         el.entryEditor.value = "";
+        el.btnDelete.classList.add("hidden");
         autoResizeEditor();
-        closeModal(el.modalDelete);
-        publishToGitHub(`Delete daily entry (${key})`);
+        saveToGitHub(`Delete daily entry (${key})`, "삭제됨");
       });
 
-      /* 관리자 잠금 */
       el.btnLogout.addEventListener("click", () => {
         state.token = null;
         state.isAdmin = false;
-        state.isLocalPreview = false;
-        state.isDirty = false;
         syncAdminUI();
+        showToast("잠금 상태로 전환되었습니다");
       });
 
-      /* 모달 바깥 클릭 닫기 */
-      [el.modalArchive, el.modalAuth, el.modalDelete].forEach((m) => {
-        m.addEventListener("click", (e) => {
-          if (e.target === m) closeModal(m);
+      /* 글 없는 날 수호견 쓰다듬기 */
+      let petTimer = null;
+      el.guardianDogBtn.addEventListener("click", () => {
+        state.guardianCaptionIdx = (state.guardianCaptionIdx + 1) % GUARDIAN_CAPTIONS.length;
+        el.guardianCaption.textContent = GUARDIAN_CAPTIONS[state.guardianCaptionIdx];
+
+        el.guardianDogBtn.classList.remove("petted");
+        void el.guardianDogBtn.offsetWidth;
+        el.guardianDogBtn.classList.add("petted");
+
+        const word = PET_TOASTS[Math.floor(Math.random() * PET_TOASTS.length)];
+        el.guardianToast.textContent = word;
+        el.guardianToast.classList.remove("show");
+        void el.guardianToast.offsetWidth;
+        el.guardianToast.classList.add("show");
+
+        if (petTimer) clearTimeout(petTimer);
+        petTimer = setTimeout(() => {
+          el.guardianDogBtn.classList.remove("petted");
+        }, 480);
+      });
+
+      /* 하단 발바닥 버튼 -> 빼꼼 골든 리트리버 토글 */
+      function setPeeking(open) {
+        state.isPeeking = open;
+        el.peekingDogWrap.classList.toggle("open", open);
+        el.peekingDogWrap.setAttribute("aria-hidden", String(!open));
+        el.btnPaw.classList.toggle("active", open);
+        if (open) {
+          el.peekText.textContent = PEEK_CAPTIONS[state.peekCaptionIdx];
+        }
+      }
+
+      el.btnPaw.addEventListener("click", () => setPeeking(!state.isPeeking));
+      el.closePeek.addEventListener("click", () => setPeeking(false));
+      el.peekDogBtn.addEventListener("click", () => {
+        state.peekCaptionIdx = (state.peekCaptionIdx + 1) % PEEK_CAPTIONS.length;
+        el.peekText.textContent = PEEK_CAPTIONS[state.peekCaptionIdx];
+        el.peekDogBtn.classList.remove("wiggle");
+        void el.peekDogBtn.offsetWidth;
+        el.peekDogBtn.classList.add("wiggle");
+      });
+
+      /* 모달 바깥 클릭 및 단축키 */
+      [el.modalArchive, el.modalAuth].forEach((modal) => {
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) closeModal(modal);
         });
       });
 
-      /* 키보드 단축키 */
       document.addEventListener("keydown", (e) => {
-        if (state.isAdmin && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "s") {
-          e.preventDefault();
-          publishToGitHub();
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+          if (state.isAdmin) {
+            e.preventDefault();
+            saveToGitHub(`Update daily entry (${formatDateKey(state.currentDate)})`, "저장됨");
+          }
           return;
         }
         if (e.key === "Escape") {
-          closeModal(el.modalArchive);
-          closeModal(el.modalAuth);
-          closeModal(el.modalDelete);
+          if (!el.modalArchive.classList.contains("hidden")) closeModal(el.modalArchive);
+          if (!el.modalAuth.classList.contains("hidden")) closeModal(el.modalAuth);
+          if (state.isPeeking) setPeeking(false);
           return;
         }
-        if (isAnyModalOpen()) return;
-        const tag = document.activeElement ? document.activeElement.tagName : "";
-        if (tag === "INPUT" || tag === "TEXTAREA") return;
+        const activeTag = document.activeElement?.tagName;
+        if (isAnyModalOpen() || activeTag === "INPUT" || activeTag === "TEXTAREA") return;
         if (e.key === "ArrowLeft") goPrev();
         if (e.key === "ArrowRight") goNext();
       });
 
-      /* 모바일 좌우 스와이프 */
+      /* 모바일 좌우 스와이프 날짜 이동 */
       let touchStartX = 0;
+      let touchStartY = 0;
       el.notebook.addEventListener("touchstart", (e) => {
-        touchStartX = e.changedTouches[0].screenX;
+        if (state.isAdmin || isAnyModalOpen()) return;
+        touchStartX = e.changedTouches[0].clientX;
+        touchStartY = e.changedTouches[0].clientY;
       }, { passive: true });
 
       el.notebook.addEventListener("touchend", (e) => {
-        if (isAnyModalOpen()) return;
-        const diff = e.changedTouches[0].screenX - touchStartX;
-        if (Math.abs(diff) > 55) {
-          if (diff > 0) goPrev();
+        if (state.isAdmin || isAnyModalOpen()) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx > 0) goPrev();
           else goNext();
         }
       }, { passive: true });
 
-      /* 자정 경과 감지 (탭 복귀 / 포커스 시) */
+      /* 자정 경과 감지 */
       document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState === "visible") {
-          checkMidnightRollover();
-        }
+        if (document.visibilityState === "visible") checkMidnightRollover();
       });
       window.addEventListener("focus", checkMidnightRollover);
-
+      setInterval(checkMidnightRollover, 60000);
       window.addEventListener("resize", () => {
         if (state.isAdmin) autoResizeEditor();
       });
 
       /* =========================================================
-         11. 초기화 (항상 오늘 로컬 날짜로 시작)
+         9. 초기화 (즉시 렌더링 후 posts.json 비동기 로드)
          ========================================================= */
-      applyTheme(state.theme);
-      renderNotebook(null);
-      loadPublicPosts();
+      function init() {
+        applyTheme(state.theme);
+        renderNotebook(null);
+        loadPublicPosts();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
     })();
   </script>
 </body>
