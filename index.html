@@ -2,16 +2,28 @@
 <html lang="ko" data-theme="cream">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F7F5F0" />
   <meta name="referrer" content="no-referrer" />
   <meta name="robots" content="noindex, nofollow" />
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com;"
+    content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data:;"
   />
   <title>일력</title>
 
   <style>
+    /* =========================================================
+       0. 자체 호스팅 모바일 명조체 (외부 요청 0건 · SIL OFL 안전)
+       ========================================================= */
+    @font-face {
+      font-family: 'CustomSerif';
+      src: url('./font.woff2') format('woff2');
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
     /* =========================================================
        1. 테마 디자인 토큰 (4가지 종이 질감)
        ========================================================= */
@@ -35,7 +47,7 @@
 
     [data-theme="linen"] {
       --desk-bg: #DCD6C9;
-      --paper-bg: #EFECE4;
+      --paper-bg: #EFECE6;
       --ink-primary: #22201C;
       --ink-secondary: #635B4F;
       --ink-muted: #988F82;
@@ -44,14 +56,14 @@
       --accent: #A43A2E;
       --border-subtle: rgba(34, 32, 28, 0.14);
       --surface-hover: rgba(34, 32, 28, 0.06);
-      --modal-bg: #EFECE4;
+      --modal-bg: #EFECE6;
       --modal-border: rgba(34, 32, 28, 0.16);
       --input-bg: rgba(255, 255, 255, 0.65);
     }
 
     [data-theme="charcoal"] {
       --desk-bg: #111214;
-      --paper-bg: #1A1B1D;
+      --paper-bg: #1C1C1B;
       --ink-primary: #E8E5DF;
       --ink-secondary: #B2ADA4;
       --ink-muted: #7B766D;
@@ -68,7 +80,7 @@
 
     [data-theme="sage"] {
       --desk-bg: #DAE0DA;
-      --paper-bg: #EEF1EC;
+      --paper-bg: #E9EEEA;
       --ink-primary: #1C201D;
       --ink-secondary: #535E56;
       --ink-muted: #849087;
@@ -77,7 +89,7 @@
       --accent: #A43A2E;
       --border-subtle: rgba(28, 32, 29, 0.13);
       --surface-hover: rgba(28, 32, 29, 0.06);
-      --modal-bg: #EEF1EC;
+      --modal-bg: #E9EEEA;
       --modal-border: rgba(28, 32, 29, 0.16);
       --input-bg: rgba(255, 255, 255, 0.68);
     }
@@ -93,12 +105,13 @@
 
     html, body {
       height: 100%;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
       background-color: var(--desk-bg);
       color: var(--ink-primary);
-      font-family: 'AppleMyungjo', 'NanumMyeongjo', 'Batang', serif;
+      font-family: 'CustomSerif', 'AppleMyungjo', 'NanumMyeongjo', 'Batang', 'Georgia', serif;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -278,7 +291,7 @@
     }
 
     .date-day {
-      font-family: 'Didot', 'Bodoni MT', 'AppleMyungjo', 'NanumMyeongjo', 'Batang', Georgia, serif;
+      font-family: 'CustomSerif', 'Didot', 'Bodoni MT', 'Georgia', serif;
       font-weight: 400;
       font-size: 5.5rem;
       line-height: 0.78;
@@ -305,14 +318,14 @@
     }
 
     .date-ym {
-      font-family: 'Didot', 'Bodoni MT', Georgia, serif;
+      font-family: 'CustomSerif', 'Didot', 'Bodoni MT', 'Georgia', serif;
       font-size: 1.05rem;
       letter-spacing: 0.12em;
       color: var(--ink-secondary);
     }
 
     .date-weekday {
-      font-family: 'AppleMyungjo', 'NanumMyeongjo', 'Batang', serif;
+      font-family: 'CustomSerif', 'AppleMyungjo', 'NanumMyeongjo', 'Batang', 'Georgia', serif;
       font-size: 0.95rem;
       letter-spacing: 0.16em;
       color: var(--ink-muted);
@@ -341,7 +354,7 @@
     /* 모바일 기준: 1.15rem / 36px 괘선 */
     .ruled-surface {
       width: 100%;
-      font-family: 'AppleMyungjo', 'NanumMyeongjo', 'Batang', serif;
+      font-family: 'CustomSerif', 'AppleMyungjo', 'NanumMyeongjo', 'Batang', 'Georgia', serif;
       font-size: 1.15rem;
       line-height: 36px;
       min-height: 324px; /* 9줄 */
@@ -512,7 +525,7 @@
     }
 
     .cal-month-label {
-      font-family: 'Didot', 'Bodoni MT', Georgia, serif;
+      font-family: 'CustomSerif', 'Didot', 'Bodoni MT', 'Georgia', serif;
       font-size: 1.05rem;
       letter-spacing: 0.08em;
     }
@@ -602,7 +615,7 @@
     }
 
     .archive-item-date {
-      font-family: 'Didot', 'Bodoni MT', Georgia, serif;
+      font-family: 'CustomSerif', 'Didot', 'Bodoni MT', 'Georgia', serif;
       font-size: 0.85rem;
       letter-spacing: 0.06em;
       color: var(--ink-secondary);
@@ -727,9 +740,9 @@
   <header id="admin-bar" class="admin-bar hidden" aria-label="관리자 도구">
     <div id="theme-dots" class="theme-dots" role="group" aria-label="종이 테마">
       <button type="button" class="theme-dot" data-theme="cream" title="미색 면지" style="background:#F7F5F0;"></button>
-      <button type="button" class="theme-dot" data-theme="linen" title="웜 린넨" style="background:#EFECE4;"></button>
-      <button type="button" class="theme-dot" data-theme="charcoal" title="새벽 먹지" style="background:#1A1B1D;"></button>
-      <button type="button" class="theme-dot" data-theme="sage" title="옅은 세이지" style="background:#EEF1EC;"></button>
+      <button type="button" class="theme-dot" data-theme="linen" title="웜 린넨" style="background:#EFECE6;"></button>
+      <button type="button" class="theme-dot" data-theme="charcoal" title="새벽 먹지" style="background:#1C1C1B;"></button>
+      <button type="button" class="theme-dot" data-theme="sage" title="옅은 세이지" style="background:#E9EEEA;"></button>
     </div>
 
     <div class="admin-actions">
@@ -943,6 +956,12 @@
          ========================================================= */
       const WEEKDAYS_KO = ["일", "월", "화", "수", "목", "금", "토"];
       const VALID_THEMES = ["cream", "linen", "charcoal", "sage"];
+      const THEME_COLORS = {
+        cream: "#F7F5F0",
+        linen: "#EFECE6",
+        charcoal: "#1C1C1B",
+        sage: "#E9EEEA"
+      };
       const STORAGE_KEY_TOKEN = "daily_calendar_gh_pat";
       const STORAGE_KEY_REPO = "daily_calendar_gh_repo";
 
@@ -1073,6 +1092,10 @@
         const valid = VALID_THEMES.includes(theme) ? theme : "cream";
         state.theme = valid;
         document.documentElement.setAttribute("data-theme", valid);
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+          metaTheme.setAttribute("content", THEME_COLORS[valid] || "#F7F5F0");
+        }
         el.themeDots.querySelectorAll(".theme-dot").forEach((dot) => {
           dot.classList.toggle("active", dot.dataset.theme === valid);
         });
@@ -1179,7 +1202,7 @@
 
       async function loadPublicPosts() {
         try {
-          const res = await fetch(`./posts.json?t=${Date.now()}`, {
+          const res = await fetch(`./posts.json?v=${Date.now()}`, {
             cache: "no-store",
             referrerPolicy: "no-referrer"
           });
@@ -1202,13 +1225,14 @@
           "X-GitHub-Api-Version": "2022-11-28"
         };
       }
-
-      async function verifyAndLoadFromGitHub(token, owner, repo) {
-        // 1) 저장소 접근 및 토큰 유효성 검증
-        const repoRes = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`, {
-          headers: ghHeaders(token),
-          referrerPolicy: "no-referrer"
-        });
+      /* 테마 변경 (관리자 전용: 클릭 즉시 적용 및 GitHub 자동 동기화) */
+      el.themeDots.addEventListener("click", (e) => {
+        const dot = e.target.closest(".theme-dot");
+        if (!dot || !state.isAdmin) return;
+        applyTheme(dot.dataset.theme);
+        state.isDirty = true;
+        publishToGitHub();
+      });
 
         if (repoRes.status === 401) {
           throw new Error("토큰이 올바르지 않거나 만료되었습니다.");
